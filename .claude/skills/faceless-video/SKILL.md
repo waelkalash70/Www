@@ -112,6 +112,25 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 ### Rechtliches / Inhalt
 - Keine Kopie fremder Figuren/Accounts (z. B. „HUSS HERO") oder Filmplots 1:1 (*Der Schacht*) → nur Genre/Format übernehmen, eigene Namen.
 
+## Schneller arbeiten (Speed-Playbook – nach jedem Video ergänzen!)
+Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Liste durchgehen:
+1. **24 fps statt 30** (−20 % Frames, Kino-Look).
+2. **„On twos" rendern**: `--step 2` (nur jedes 2. Bild), compose nimmt fehlendes Bild = vorheriges.
+   Halbiert die Renderzeit; passt zum Comic-Look. (Seit Fahrstuhl-Deal lang: Standard.)
+3. **Hull-Outlines statt Freestyle** (3× schneller), 8 Samples + Denoise, `--set` pro Kulisse.
+4. **Schwarze Frames nie rendern** (Blackouts, Endkarte) – macht compose.
+5. **Erst Test-Stills (270×480), dann einmal voll rendern** – keine Re-Renders wegen Kamerafehlern.
+6. **Set-Grenzen exakt**: Bereich eines Sets endet 1 Frame VOR dem Marker der nächsten Kamera,
+   sonst rendert ein Set die Kamera des nächsten (leere Szene). Start eines Sets = Marker-Frame.
+7. **Lange Renders**: mit `nohup setsid script.sh &` starten (Hintergrund-Bash stirbt nach 2 h!),
+   Warte-Loop separat. Fertig-Marker-Datei `*.done`.
+8. **Kulissen wiederverwenden** (Schlafzimmer, Fahrstuhl, Klassenzimmer sind in `tools/fahrstuhl_scene_lang.py`) –
+   neue Teile nur neue Shots/Timings, keine neuen Sets bauen, wenn nicht nötig.
+9. **Timing aus Audio**: zuerst Stimmen erzeugen, mit `silencedetect` Wortgrenzen messen, dann Timeline in
+   Sekunden (`F(t)`), alles daraus ableiten → kein Nachjustieren.
+10. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
+    (je Set eine Session, Ergebnis als Teil-MP4 pushen); ruhige Shots als Standbild + 2D-Kamerafahrt im compose.
+
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
 - 15 s Comic-POV mit Hull-Outlines: ~60 min. → 40–45 s ≈ 3 h. Dem Nutzer vorher sagen.

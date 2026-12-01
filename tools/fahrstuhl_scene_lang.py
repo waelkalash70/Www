@@ -521,6 +521,8 @@ S.render.use_persistent_data = True
 S.render.resolution_x, S.render.resolution_y = RES
 S.render.fps = 24
 S.frame_start, S.frame_end = FSTART, FEND
+if "--step" in sys.argv:
+    S.frame_step = int(sys.argv[sys.argv.index("--step") + 1])
 S.view_settings.view_transform = "Standard"
 S.render.use_freestyle = not HULL
 S.render.line_thickness_mode = "ABSOLUTE"

@@ -167,7 +167,8 @@ for f in range(N):
             d.text((W / 2, H * 0.53), "folgt…", font=font(70), fill=(int(230 * a),) * 3, anchor="mm")
         ff.stdin.write(im.tobytes())
         continue
-    im = Image.open(FR % f).convert("RGB").resize((W, H), Image.LANCZOS)
+    src = f if os.path.exists(FR % f) else f - 1  # rendered "on twos"
+    im = Image.open(FR % src).convert("RGB").resize((W, H), Image.LANCZOS)
     if 27.0 <= t < 29.4:
         im = im.filter(ImageFilter.GaussianBlur(max(0, 14 * (1 - (t - 27.0) / 2.4))))
     if any(a <= t < a + 0.12 for a in (23.15, 23.7, 24.3, 24.8)):
