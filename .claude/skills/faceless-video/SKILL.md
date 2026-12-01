@@ -22,6 +22,21 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
+  - Danach wollte der Nutzer, dass ich die Audios **selbst** über die ElevenLabs-API mache (Option B).
+- **Nutzer-Wunsch:** „Nimm jedes Mal alles in deinen Kopf für die nächsten Gespräche" → nach JEDER Aufgabe/Entscheidung
+  diesen Skill aktualisieren und pushen (Stand, Vorlieben, Fehler). Kein Wissen nur im Chat lassen.
+
+## Stimmen / ElevenLabs
+- Cloud-Umgebung **„tiktok-vidoes-"** (env_01L9rWPdLXuTMBfb16d3Tq22) ist die richtige für dieses Projekt
+  (erlaubt huggingface.co). Default-Umgebung blockiert ElevenLabs/HF. Bei neuer Sitzung prüfen (`get_environment`)
+  und ggf. per `switch_environment` dorthin wechseln.
+- ElevenLabs-Key wird als Netzwerk-Secret auf dieser Umgebung gespeichert (Header `xi-api-key`, **kein Präfix**),
+  über `request_credential` – nie im Chat. Test: `curl https://api.elevenlabs.io/v1/user/subscription`.
+- Fehler „API key must start with 'sk_'" = falscher Wert im Formular (Key-Name/ID statt `sk_…`-Schlüssel oder Präfix).
+  Nutzer: Profil → API Keys → neuen Key erstellen (Rechte: Text to Speech + Voices lesen), sofort kopieren.
+- Sprecher Fahrstuhl-Deal: ICH (junger Mann, unsicher, leise), LAUTSPRECHER (kühle Frauenstimme, Durchsage),
+  029 (nervöser junger Mann). Modell eleven_v3 (Audio-Tags wie [whispers]) bzw. eleven_multilingual_v2, Deutsch.
+- Referenz-Analyse der Vorbilder: fast durchgehend Sprache, männlich jung, F0 ≈ 120–170 Hz, dramatisch → typischer ElevenLabs-Klang.
 
 ## Arbeitsablauf
 
