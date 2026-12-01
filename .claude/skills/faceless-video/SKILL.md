@@ -1,0 +1,84 @@
+---
+name: faceless-video
+description: Produziert Faceless-Kurzvideos (TikTok/Reels/Shorts, 9:16) für diesen Kanal – 3D-Szenen mit Blender (bpy) + Cycles, Comic-Outlines, Untertitel, Sound. Enthält Projekt-Kontext (Nische, Serien, Figuren), den Arbeitsablauf und eine wachsende Liste "Gelernte Lektionen". Verwenden bei jeder Anfrage zu Videos, Skripten, Serien-Teilen, Stimmen oder Stil-Analysen von Referenzvideos.
+---
+
+# Faceless-Video-Produktion
+
+**Pflicht am Ende jeder Video-Aufgabe:** Abschnitt „Gelernte Lektionen" und „Projekt-Stand" in dieser Datei aktualisieren
+(neue Fehler + Lösung, neue Nutzer-Vorlieben, neue Zeiten), committen und pushen. Kurz, konkret, keine Duplikate.
+Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
+
+## Projekt-Stand (immer zuerst lesen)
+
+- **Nutzer:** spricht Deutsch, macht Faceless-Videos, will Inspiration von Filmen/Serien „plus eigene Magie" (nie 1:1-Kopien).
+- **Format 1 – „In this town"** (Roblox-artige Blockfiguren, Satz „In this town everyone … except me", Wort-für-Wort-Untertitel, Catchphrase).
+  Eigene Figur **KICKZ** (grüner Hoodie, orange Cap, Fußball). Testvideo: `videos/kickz_in_this_town_01.mp4`, Skripte `tools/scene.py`, `tools/compose.py`. Nutzer: „war okay".
+- **Format 2 – POV-Storytime-Serie (aktueller Fokus)**: Comic-Look mit schwarzen Outlines, Ich-Perspektive, Cliffhanger, „Teil 1/2/3".
+  Vorbilder: „Perspektive in Dramen" (Bus, „REGEL 1"-Banner), „Die endlosen Stockwerke".
+  **Serie: „Der Fahrstuhl-Deal"** (inspiriert von Squid Game): Unbekannte Nummer bietet 10.000 €, Fahrstuhl fährt auf −27,
+  Aufwachen im Klassenzimmer mit Nummern-Hoodies, „SPIEL 1: Wer zuerst spricht, verliert." Ich = Nr. **031**, Nachbar = Nr. **029**.
+  - Teil 1 v1 (15,7 s, ohne Stimme): `videos/fahrstuhl_deal_teil1.mp4`, Skripte `tools/fahrstuhl_*.py`.
+  - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
+    wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
+    → Bilder an die Länge der Audios anpassen, dann rendern.
+
+## Arbeitsablauf
+
+1. **Referenzen analysieren:** `ffprobe` für Länge/Format; Kontaktabzug `ffmpeg -vf "fps=1,scale=300:-1,tile=8x3"`; Detailframes croppen.
+   Ton: Energie-Hüllkurve + Grundfrequenz (numpy-Autokorrelation) → zeigt, ob gesprochen wird und welche Tonlage.
+   Ergebnis: Format, Hook, Schnitt-Tempo, Untertitel-Stil, Farbwelt, Erfolgsrezept, Zahlen (Likes).
+2. **Eigene Idee** vorschlagen (Inspiration ja, Kopie von Namen/Figuren/Szenen nein), Skript mit Timing.
+3. **Szene bauen** (`tools/fahrstuhl_scene.py` als Vorlage): Sets im Raum nebeneinander (x=0, 40, 80 …), je Shot eine Kamera + Timeline-Marker.
+4. **Test-Stills** bei 270×480, 12 Samples (`--still f1,f2,…`) → Kontaktabzug ansehen → korrigieren. Erst dann voll rendern.
+5. **Voll rendern** 540×960, 8 Samples, pro Set getrennt (`--set <x> --hull`), im Hintergrund; Nutzer Zeit nennen.
+6. **Compose** (`tools/fahrstuhl_compose.py`): Hochskalieren auf 1080×1920, Untertitel, Banner, Blinzeln/Blackouts, Körnung, Vignette, Sound → MP4.
+7. Kontaktabzug des fertigen Videos prüfen, nach `videos/` legen, committen, pushen, per SendUserFile schicken.
+
+## Gelernte Lektionen (Fehler → Lösung)
+
+### Umgebung
+- Kein Gedächtnis zwischen Sitzungen → dieser Skill ist das Gedächtnis. Nie so tun, als erinnere man sich.
+- Blender: `pip install bpy` (Version 5.x, Python 3.13). **Eevee & Workbench rendern headless nicht** (stilles Scheitern) → nur **Cycles CPU**.
+- Netzwerk: huggingface.co, api.elevenlabs.io, Bing-TTS, GitHub-Raw sind **blockiert**; pip/npm gehen.
+  → Gute deutsche TTS ist lokal **nicht möglich** (nur espeak = Roboter). Stimmen: Nutzer liefert ElevenLabs-MP3s,
+  oder API-Key über `request_credential` (Host api.elevenlabs.io) – nie Key im Chat.
+- Schriften: Google-Fonts-Download blockiert → `npm pack @fontsource/fredoka@5.0.0`, woff2 → ttf mit fontTools (+brotli).
+  Liegt in `scratchpad/fonts/Fredoka-Bold.ttf` (bei neuer Sitzung neu erzeugen).
+- `rm` mit relativen Globs (`rm -f ../st/*`) wird vom Sicherheits-Check blockiert und bricht den GANZEN Befehl ab
+  → stattdessen neue Ordner (`st2`, `st3` …) verwenden.
+- `/usr/bin/time` existiert nicht.
+- GitHub warnt bei großen MP4s (>50 MB). Videos klein halten (CRF 18–20) oder später Git LFS erwägen.
+
+### Blender / Rendering
+- Blender 5 „slotted actions": `action.fcurves` gibt es nicht → über `action.layers[].strips[].channelbags[].fcurves` iterieren (Hilfsfunktion `fcurves()`).
+- Sichtbarkeit pro Frame: `hide_render` keyframen + Interpolation CONSTANT.
+- **Freestyle-Outlines sind zu langsam** (16–35 s/Frame, single-threaded, berechnet ALLE Sets) → **Inverted Hull**:
+  Duplikat jedes Mesh-Objekts mit Material-Slots auf OBJECT = Outline-Material + DISPLACE-Modifier (Normal, ~0,01 m).
+  Outline-Shader: Mix(Transparent, Emission schwarz), Faktor = **Backfacing × IsCameraRay**.
+  - Solidify mit Flip-Normals dreht die Original-Normalen → ganze Szene wird dunkel. Nicht verwenden.
+  - Ohne IsCameraRay blockiert die Hülle das Licht → Szene schwarz.
+  - Ergebnis: ~11 s/Frame bei 540×960, 8 Samples (Klassenzimmer), Schlafzimmer ~6 s. Parallel-Prozesse bringen nichts (CPU-bound).
+- `--set <x>`: Objekte mit |x − set| > 15 löschen (Kameras + Kinder behalten) → schneller.
+- View-Transform **Standard** brennt schnell aus → Lichtwerte niedrig: Klassenzimmer-Area 160 W, Fahrstuhl-Area 22 W, Emission 1–3.
+  (KICKZ-Format: AgX + Exposure 0.35 sah gut aus.)
+- Text-Objekte: `rot=(π/2,0,0)` → lesbar von −Y. Rückennummern müssen so gedreht sein, sonst unsichtbar.
+  Stuhllehnen verdecken Rückennummern → Lehne niedrig (0,26 m), Nummer auf z≈0,95.
+- Hochformat: `sensor_width=24` gilt für die Höhe; POV-Linsen 22–26 mm, Close-ups 35–40 mm.
+- Handy in POV: als Kind der Kamera → bleibt fix im Bild; Screen = Plane mit Emission-Bildtextur (PIL-generiertes Chat-UI).
+  Plane-Objekte heißen „pl…" und bekommen keine Outline.
+- Figuren mit `euler`-Kamerakeys: `to_track_quat('-Z','Y')`; Kamera-Wackeln über kleine Zufalls-Keys alle 9 Frames.
+- Eine Person direkt vor der POV-Kamera verdeckt den Bildschirm → Platz frei lassen / Bildschirm höher hängen.
+
+### Schnitt / Untertitel / Ton
+- Untertitel dürfen das Handy-UI nicht verdecken → in Handy-Shots tiefer (y=0,80·H), sonst 0,64·H.
+- POV-Gedanken weiß, Stimmen anderer gelb, Regel-Banner oben (dunkel, gelber Titel) wie im „REGEL 1"-Vorbild.
+- „In this town": Untertitel Wort-für-Wort mittig, Pop-Animation, Catchphrase gelb.
+- Sound selbst synthetisieren (numpy): Pings, Gong, Brummen, Herzschlag, Summer, Stille vor Cliffhanger.
+
+### Rechtliches / Inhalt
+- Keine Kopie fremder Figuren/Accounts (z. B. „HUSS HERO") oder Filmplots 1:1 (*Der Schacht*) → nur Genre/Format übernehmen, eigene Namen.
+
+## Zeit-Richtwerte
+- 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
+- 15 s Comic-POV mit Hull-Outlines: ~60 min. → 40–45 s ≈ 3 h. Dem Nutzer vorher sagen.
