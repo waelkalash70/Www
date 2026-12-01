@@ -27,6 +27,19 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   diesen Skill aktualisieren und pushen (Stand, Vorlieben, Fehler). Kein Wissen nur im Chat lassen.
 
 ## Stimmen / ElevenLabs
+- **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
+  (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
+  `account_get_usage`. Ablauf: `creative_create_flow` → je Zeile `creative_generate_speech` (model `eleven_v4`,
+  Audio-Tags wie [whispers] [nervous] [slowly] [pause] gehen; `generations_count: 1` wegen Free-Plan) → Status pollen →
+  MP3 von `content_url` mit curl laden. Host **elevenlabsusercontent.com** ist in „tiktok-vidoes-" freigegeben.
+- Free-Plan: 10.000 Credits/Monat, ~1 Credit pro Zeichen bei eleven_v4. Vor großen Jobs `account_get_usage` prüfen
+  (01.12.: nach Teil-1-Stimmen nur noch ~600 übrig).
+- **Feste Stimmen der Serie „Der Fahrstuhl-Deal"** (immer dieselben nehmen!):
+  - ICH (031): **Daniel Ruhig und Freundlich** `5rcNUqWNX3O3CWtoa74o`
+  - LAUTSPRECHER: **Ramona – Mysterious Suspense Narrator** `9TRPzxLNddOxX2lcqZLl`
+  - 029: **Kevin – Friendly German Narrator** `Tdw3mwY0G0cBmz5tx5Nn`
+  - Teil-1-Audios: `audio/fahrstuhl_teil1/01–13.mp3` (+ `hoerprobe_alle_zeilen.mp3`), zusammen ~48 s Sprache.
+- Klammer-Tags werden nur von eleven_v3/v4 verstanden; ältere Modelle (multilingual_v2 …) LESEN sie vor.
 - Cloud-Umgebung **„tiktok-vidoes-"** (env_01L9rWPdLXuTMBfb16d3Tq22) ist die richtige für dieses Projekt
   (erlaubt huggingface.co). Default-Umgebung blockiert ElevenLabs/HF. Bei neuer Sitzung prüfen (`get_environment`)
   und ggf. per `switch_environment` dorthin wechseln.
