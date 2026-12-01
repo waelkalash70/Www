@@ -34,6 +34,11 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   über `request_credential` – nie im Chat. Test: `curl https://api.elevenlabs.io/v1/user/subscription`.
 - Fehler „API key must start with 'sk_'" = falscher Wert im Formular (Key-Name/ID statt `sk_…`-Schlüssel oder Präfix).
   Nutzer: Profil → API Keys → neuen Key erstellen (Rechte: Text to Speech + Voices lesen), sofort kopieren.
+- API-Keys gibt es NICHT in der ElevenLabs-Handy-App und nicht im Profil-Menü der Website → direkter Link
+  `elevenlabs.io/app/developers/api-keys` (bzw. Seitenleiste → Developers → API Keys). Nutzer hat Free-Plan.
+- „Invalid API key" (401) trotz `sk_` = Schlüssel unvollständig/mit Leerzeichen kopiert oder inzwischen gelöscht.
+  Tipp: Kopier-Symbol nutzen, Länge in Notizen prüfen (~51 Zeichen). Stand 01.12.: noch nicht gelöst.
+  Fallback, der immer geht: Nutzer erzeugt MP3s selbst (01.mp3–13.mp3) und lädt sie hoch.
 - Sprecher Fahrstuhl-Deal: ICH (junger Mann, unsicher, leise), LAUTSPRECHER (kühle Frauenstimme, Durchsage),
   029 (nervöser junger Mann). Modell eleven_v3 (Audio-Tags wie [whispers]) bzw. eleven_multilingual_v2, Deutsch.
 - Referenz-Analyse der Vorbilder: fast durchgehend Sprache, männlich jung, F0 ≈ 120–170 Hz, dramatisch → typischer ElevenLabs-Klang.
