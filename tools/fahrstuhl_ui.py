@@ -20,5 +20,8 @@ def screen(n):
         y+=h+44+30
     d.rounded_rectangle((25,Hh-110,W-25,Hh-40),radius=35,fill=(35,36,44))
     d.text((60,Hh-75),"Nachricht",font=ImageFont.truetype(FR,28),fill=(130,130,140),anchor="lm")
+    if n==0:
+        d.rounded_rectangle((30,280,170,350),radius=32,fill=(60,60,68))
+        for k in range(3): d.ellipse((62+k*30,305,82+k*30,325),fill=(200,200,205))
     im.save(os.path.join(H,"ui",f"chat{n}.png"))
-for n in (1,2,3): screen(n)
+for n in (0,1,2,3): screen(n)
