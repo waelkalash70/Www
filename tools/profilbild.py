@@ -34,7 +34,7 @@ def eyes(d, cx, cy, sc=1.0, look=(0.15, 0.1), squint=False):
             d.chord((ex - rw - 6, ey - rh - 6, ex + rw + 6, ey + rh + 6), 180 + 10 * sx, 360 - 10 * sx, fill=INK)
             d.line((ex - rw, ey - rh * 0.05 + sx * 18 * -1, ex + rw, ey - rh * 0.05 - sx * 18 * -1), fill=INK, width=LW)
 
-def hooded(bg_in, bg_out, hood, accent=None, squint=True):
+def hooded(bg_in, bg_out, hood, accent=None, squint=True, glow=True):
     im = radial_bg(bg_in, bg_out)
     d = ImageDraw.Draw(im)
     cx = S / 2
@@ -55,7 +55,8 @@ def hooded(bg_in, bg_out, hood, accent=None, squint=True):
     g = Image.new("RGB", (S, S), (0, 0, 0))
     ImageDraw.Draw(g).ellipse((cx - 330, 820, cx + 330, 1110), fill=(90, 90, 80))
     g = g.filter(ImageFilter.GaussianBlur(70))
-    im.paste(Image.fromarray(np.clip(np.asarray(im).astype(int) + np.asarray(g).astype(int), 0, 255).astype(np.uint8)))
+    if glow:
+        im.paste(Image.fromarray(np.clip(np.asarray(im).astype(int) + np.asarray(g).astype(int), 0, 255).astype(np.uint8)))
     d = ImageDraw.Draw(im)
     eyes(d, cx, 960, 1.0, look=(0.2, 0.05), squint=squint)
     if accent:  # number patch on chest like a player number
@@ -120,3 +121,8 @@ for i, name in enumerate(variants):
     ImageDraw.Draw(m2).ellipse((0, 0, 48, 48), fill=255)
     prev.paste(tiny, (20 + i * 420 + 196, 448), m2)
 prev.save(os.path.join(OUT, "vorschau_kreis.png"))
+
+# final pick (user): red, annoyed half-lidded eyes, no glow — exactly the first draft
+fin = hooded((190, 40, 40), (40, 6, 8), (60, 62, 68), squint=True, glow=False)
+fin.save(os.path.join(OUT, "profilbild_final_rot_2048.png"))
+fin.resize((1024, 1024), Image.LANCZOS).save(os.path.join(OUT, "profilbild_final_rot.png"))
