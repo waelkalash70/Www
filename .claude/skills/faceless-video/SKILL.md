@@ -19,6 +19,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   **Serie: „Der Fahrstuhl-Deal"** (inspiriert von Squid Game): Unbekannte Nummer bietet 10.000 €, Fahrstuhl fährt auf −27,
   Aufwachen im Klassenzimmer mit Nummern-Hoodies, „SPIEL 1: Wer zuerst spricht, verliert." Ich = Nr. **031**, Nachbar = Nr. **029**.
   - Teil 1 v1 (15,7 s, ohne Stimme): `videos/fahrstuhl_deal_teil1.mp4`, Skripte `tools/fahrstuhl_*.py`.
+  - **Teil 1 LANG (60 s, mit ElevenLabs-Stimmen, 24 fps on twos): `videos/fahrstuhl_deal_teil1_lang.mp4`**,
+    Skripte `tools/fahrstuhl_scene_lang.py` + `tools/fahrstuhl_compose_lang.py`. Nutzer fand die Stimmen „richtig perfekt".
+    Render-Zeit real: ~2 h (on twos).
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
@@ -128,7 +131,10 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
    neue Teile nur neue Shots/Timings, keine neuen Sets bauen, wenn nicht nötig.
 9. **Timing aus Audio**: zuerst Stimmen erzeugen, mit `silencedetect` Wortgrenzen messen, dann Timeline in
    Sekunden (`F(t)`), alles daraus ableiten → kein Nachjustieren.
-10. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
+10. **Export mit fester Bitrate** (`-b:v 6M -maxrate 8M`), NICHT `-crf` – die Körnung bläht CRF-Dateien auf 140 MB auf
+    (GitHub-Limit 100 MB); 6 Mbit/s = ~32 MB/Minute, reicht für TikTok.
+11. Container-Neustart möglich: Frames im Scratchpad überleben, Prozesse nicht → fehlende Frames ermitteln und nur die nachrendern.
+12. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
     (je Set eine Session, Ergebnis als Teil-MP4 pushen); ruhige Shots als Standbild + 2D-Kamerafahrt im compose.
 
 ## Zeit-Richtwerte
