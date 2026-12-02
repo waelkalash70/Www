@@ -22,6 +22,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - **Teil 1 LANG (60 s, mit ElevenLabs-Stimmen, 24 fps on twos): `videos/fahrstuhl_deal_teil1_lang.mp4`**,
     Skripte `tools/fahrstuhl_scene_lang.py` + `tools/fahrstuhl_compose_lang.py`. Nutzer fand die Stimmen „richtig perfekt".
     Render-Zeit real: ~2 h (on twos).
+  - **Teil 2: Skript fertig** in `skripte/fahrstuhl_deal_teil2.md` (029 ausgeschieden, Handy: „Schreiben ist kein Sprechen",
+    neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). Nächster Schritt: Freigabe → Stimmen → Render.
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
