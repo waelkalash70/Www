@@ -23,7 +23,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     Skripte `tools/fahrstuhl_scene_lang.py` + `tools/fahrstuhl_compose_lang.py`. Nutzer fand die Stimmen „richtig perfekt".
     Render-Zeit real: ~2 h (on twos).
   - **Teil 2: Skript fertig** in `skripte/fahrstuhl_deal_teil2.md` (029 ausgeschieden, Handy: „Schreiben ist kein Sprechen",
-    neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). Nächster Schritt: Freigabe → Stimmen → Render.
+    neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). Stimmen fertig (`audio/fahrstuhl_teil2/01–08.mp3`), Skripte
+    `tools/fahrstuhl_scene_teil2.py` + `tools/fahrstuhl_compose_teil2.py` (~43 s). Szenenbau aus Teil-1-Klassenzimmer
+    zusammengesetzt (Helper + Klassenzimmer-Block + neue Shots + Tail) → Wiederverwendung klappt.
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
@@ -44,6 +46,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - LAUTSPRECHER: **Ramona – Mysterious Suspense Narrator** `9TRPzxLNddOxX2lcqZLl`
   - 029: **Kevin – Friendly German Narrator** `Tdw3mwY0G0cBmz5tx5Nn`
   - Teil-1-Audios: `audio/fahrstuhl_teil1/01–13.mp3` (+ `hoerprobe_alle_zeilen.mp3`), zusammen ~48 s Sprache.
+- `creative_get_flow_run_status` liefert pro Generierung **Wort-Zeitstempel** (`media[].words`) → direkt für
+  Untertitel/Timing nutzen, kein silencedetect nötig. Download-URL: `media[].url` (ohne content-disposition).
+- 02.12.: Nutzer hat auf **Starter-Plan** (30k Credits/Monat) upgegradet.
 - Klammer-Tags werden nur von eleven_v3/v4 verstanden; ältere Modelle (multilingual_v2 …) LESEN sie vor.
 - Cloud-Umgebung **„tiktok-vidoes-"** (env_01L9rWPdLXuTMBfb16d3Tq22) ist die richtige für dieses Projekt
   (erlaubt huggingface.co). Default-Umgebung blockiert ElevenLabs/HF. Bei neuer Sitzung prüfen (`get_environment`)
@@ -142,7 +147,10 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
 10. **Export mit fester Bitrate** (`-b:v 6M -maxrate 8M`), NICHT `-crf` – die Körnung bläht CRF-Dateien auf 140 MB auf
     (GitHub-Limit 100 MB); 6 Mbit/s = ~32 MB/Minute, reicht für TikTok.
 11. Container-Neustart möglich: Frames im Scratchpad überleben, Prozesse nicht → fehlende Frames ermitteln und nur die nachrendern.
-12. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
+12. Kamera-Drehungen > 90° (z. B. Umdrehen zur Rückwand): Euler mit `make_compatible()` verketten, ohne Sway,
+    sonst dreht die Kamera den falschen Weg.
+13. POV-Requisiten (Hände auf dem Tisch) in Shots ausblenden, in denen die Kamera darunter schaut.
+14. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
     (je Set eine Session, Ergebnis als Teil-MP4 pushen); ruhige Shots als Standbild + 2D-Kamerafahrt im compose.
 
 ## Zeit-Richtwerte
