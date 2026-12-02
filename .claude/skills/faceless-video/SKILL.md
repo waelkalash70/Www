@@ -27,7 +27,7 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     `tools/fahrstuhl_scene_teil2.py` + `tools/fahrstuhl_compose_teil2.py` (~43 s). Szenenbau aus Teil-1-Klassenzimmer
     zusammengesetzt (Helper + Klassenzimmer-Block + neue Shots + Tail) → Wiederverwendung klappt.
   - **Teil 3: Skript fertig** `skripte/fahrstuhl_deal_teil3.md` (Countdown-Falle, 017 = Unbekannte Nummer, roter Gang,
-    „Nur einer passt in den Fahrstuhl"). Stimmen fertig (`audio/fahrstuhl_teil3/01–10.mp3`), Skripte `tools/fahrstuhl_*_teil3.py` (~44 s), neues Set:
+    „Nur einer passt in den Fahrstuhl"). **FERTIG: `videos/fahrstuhl_deal_teil3.mp4` (44 s)**. Stimmen `audio/fahrstuhl_teil3/01–10.mp3`, Skripte `tools/fahrstuhl_*_teil3.py` (~44 s), neues Set:
     roter Gang mit Fahrstuhl (x=120).
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
