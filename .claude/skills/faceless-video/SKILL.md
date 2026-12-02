@@ -27,7 +27,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     `tools/fahrstuhl_scene_teil2.py` + `tools/fahrstuhl_compose_teil2.py` (~43 s). Szenenbau aus Teil-1-Klassenzimmer
     zusammengesetzt (Helper + Klassenzimmer-Block + neue Shots + Tail) → Wiederverwendung klappt.
   - **Teil 3: Skript fertig** `skripte/fahrstuhl_deal_teil3.md` (Countdown-Falle, 017 = Unbekannte Nummer, roter Gang,
-    „Nur einer passt in den Fahrstuhl"). Neue Stimme 017 (junge Frau) noch wählen. Nächster Schritt: Freigabe → Stimmen → Render.
+    „Nur einer passt in den Fahrstuhl"). Stimmen fertig (`audio/fahrstuhl_teil3/01–10.mp3`), Skripte `tools/fahrstuhl_*_teil3.py` (~44 s), neues Set:
+    roter Gang mit Fahrstuhl (x=120).
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
@@ -47,6 +48,7 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - ICH (031): **Daniel Ruhig und Freundlich** `5rcNUqWNX3O3CWtoa74o`
   - LAUTSPRECHER: **Ramona – Mysterious Suspense Narrator** `9TRPzxLNddOxX2lcqZLl`
   - 029: **Kevin – Friendly German Narrator** `Tdw3mwY0G0cBmz5tx5Nn`
+  - 017 (ab Teil 3): **Svenja – Soft and Engaging** `Oc5UVi4FUMPcknLZZaiS`, Untertitel hellblau (130,205,255)
   - Teil-1-Audios: `audio/fahrstuhl_teil1/01–13.mp3` (+ `hoerprobe_alle_zeilen.mp3`), zusammen ~48 s Sprache.
 - `creative_get_flow_run_status` liefert pro Generierung **Wort-Zeitstempel** (`media[].words`) → direkt für
   Untertitel/Timing nutzen, kein silencedetect nötig. Download-URL: `media[].url` (ohne content-disposition).
@@ -151,7 +153,9 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
 11. Container-Neustart möglich: Frames im Scratchpad überleben, Prozesse nicht → fehlende Frames ermitteln und nur die nachrendern.
 12. Kamera-Drehungen > 90° (z. B. Umdrehen zur Rückwand): Euler mit `make_compatible()` verketten, ohne Sway,
     sonst dreht die Kamera den falschen Weg.
-13. POV-Requisiten (Hände auf dem Tisch) in Shots ausblenden, in denen die Kamera darunter schaut.
+13. **Kamera-Requisiten (Handy+Hände an einer Kamera) nach dem Shot ausblenden** – sie schweben sonst vor
+    anderen Kameras an derselben Stelle (Teil 3: verdeckte zwei Shots). Fehlersuche: `scene.ray_cast` vom Kamera-Zentrum.
+14. POV-Requisiten (Hände auf dem Tisch) in Shots ausblenden, in denen die Kamera darunter schaut.
 14. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
     (je Set eine Session, Ergebnis als Teil-MP4 pushen); ruhige Shots als Standbild + 2D-Kamerafahrt im compose.
 
