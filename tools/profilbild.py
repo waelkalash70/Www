@@ -34,7 +34,7 @@ def eyes(d, cx, cy, sc=1.0, look=(0.15, 0.1), squint=False):
             d.chord((ex - rw - 6, ey - rh - 6, ex + rw + 6, ey + rh + 6), 180 + 10 * sx, 360 - 10 * sx, fill=INK)
             d.line((ex - rw, ey - rh * 0.05 + sx * 18 * -1, ex + rw, ey - rh * 0.05 - sx * 18 * -1), fill=INK, width=LW)
 
-def hooded(bg_in, bg_out, hood, accent=None, squint=False):
+def hooded(bg_in, bg_out, hood, accent=None, squint=True):
     im = radial_bg(bg_in, bg_out)
     d = ImageDraw.Draw(im)
     cx = S / 2
@@ -57,7 +57,7 @@ def hooded(bg_in, bg_out, hood, accent=None, squint=False):
     g = g.filter(ImageFilter.GaussianBlur(70))
     im.paste(Image.fromarray(np.clip(np.asarray(im).astype(int) + np.asarray(g).astype(int), 0, 255).astype(np.uint8)))
     d = ImageDraw.Draw(im)
-    eyes(d, cx, 960, 1.15, look=(0.22, 0.08), squint=squint)
+    eyes(d, cx, 960, 1.0, look=(0.2, 0.05), squint=squint)
     if accent:  # number patch on chest like a player number
         d.rounded_rectangle((cx + 260, 1650, cx + 560, 1830), radius=30, fill=accent, outline=INK, width=14)
     im = grain(im, 8)
