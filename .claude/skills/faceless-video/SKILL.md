@@ -74,6 +74,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 - Profilbild-Varianten (Comic-Stil, kreis-tauglich): `profilbild/profil_A_teal.png`, `_B_rot.png`, `_C_fahrstuhl.png`,
   Generator `tools/profilbild.py` (PIL, 2048 → 1024). Motiv: Kapuzenfigur, Gesicht schwarz, nur große Augen – Nutzer mag den **leicht genervten Blick** (halb geschlossene Lider, Blick zur Seite). **Finales Profilbild: `profilbild/profilbild_final_rot.png`** (rot, ohne Leuchten).
   Nutzer wollte: zur NISCHE passend, nicht an ein Video gebunden (keine Serien-Details wie „−27").
+- **Nutzer-Wunsch Endkarte:** statt „TEIL X folgt…" eine **Abstimmung** (A/B-Frage, „Schreib A oder B in die
+  Kommentare – die Mehrheit entscheidet Teil X"). Vorlage: `vote_card()` in `tools/fahrstuhl_compose_teil3.py`.
+  Teil 3 fragt: „Wer steigt in den Fahrstuhl?" A = Ich (031), B = Siebzehn (017) → Kommentare auswerten für Teil 4.
 - Beschreibungs-Formel: POV-Hook + Frage an Zuschauer + „Teil X" + 5 Hashtags (#serienname #pov #storytime #animation #fürdich).
 
 ## Arbeitsablauf

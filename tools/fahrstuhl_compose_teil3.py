@@ -8,7 +8,7 @@ FR = os.path.join(HERE, "../frames_t3/f_%04d.png")
 VOICE = "/home/user/Www/audio/fahrstuhl_teil3/%s.mp3"
 OUT = sys.argv[1]
 FPS = 24
-T_END = 44.0
+T_END = 47.0
 N = int(T_END * FPS)
 W, H = 1080, 1920
 FONT = os.path.join(HERE, "../fonts/Fredoka-Bold.ttf")
@@ -30,6 +30,30 @@ CAPS = [("Wer den Raum verlässt,\nverliert…", 3.36, 5.8, WHITE), ("…das hat
 BLACK_RANGES = [(19.4, 20.2), (41.0, 99)]
 BANNERS = [(7.4, 13.4, "SPIEL 1", "00:10", (255, 60, 50)), (36.3, 41.0, "SPIEL 2", "Nur einer passt rein.", (255, 214, 40))]
 SHAKE = (17.8, 19.4)
+
+def vote_card(age):
+    """Interactive end card: viewers decide Teil 4 in the comments."""
+    im = Image.new("RGB", (W, H), (8, 6, 8))
+    d = ImageDraw.Draw(im)
+    a = min(1, age / 0.3)
+    def fade(c):
+        return tuple(int(v * a) for v in c)
+    d.text((W / 2, 370), "DU ENTSCHEIDEST", font=font(70), fill=fade((255, 214, 40)), anchor="mm")
+    d.text((W / 2, 560), "Wer steigt in\nden Fahrstuhl?", font=font(100), fill=fade((255, 255, 255)), anchor="mm",
+           align="center", spacing=10)
+    opts = [("A", "Ich (031)", (40, 110, 230)), ("B", "Siebzehn (017)", (200, 40, 40))]
+    for i, (k, txt, col) in enumerate(opts):
+        if age < 0.5 + i * 0.4:
+            continue
+        y0 = 800 + i * 260
+        d.rounded_rectangle((110, y0, W - 110, y0 + 200), radius=40, fill=col, outline=(255, 255, 255), width=6)
+        d.ellipse((150, y0 + 40, 270, y0 + 160), fill=(255, 255, 255))
+        d.text((210, y0 + 100), k, font=font(90), fill=col, anchor="mm")
+        d.text((320, y0 + 100), txt, font=font(78), fill=(255, 255, 255), anchor="lm")
+    if age > 1.6:
+        d.text((W / 2, 1420), "Schreib A oder B in die Kommentare!", font=font(56), fill=(255, 255, 255), anchor="mm")
+        d.text((W / 2, 1510), "Die Mehrheit entscheidet Teil 4.", font=font(50), fill=(200, 200, 200), anchor="mm")
+    return im
 
 def font(sz):
     return ImageFont.truetype(FONT, sz)
@@ -148,11 +172,8 @@ for f in range(N):
     t = f / FPS
     if any(a <= t < b for a, b in BLACK_RANGES):
         im = Image.new("RGB", (W, H), (0, 0, 0))
-        if t >= 41.5:
-            d = ImageDraw.Draw(im)
-            a = min(1, (t - 41.5) / 0.3)
-            d.text((W / 2, H * 0.44), "TEIL 4", font=font(150), fill=(int(220 * a), int(30 * a), int(30 * a)), anchor="mm")
-            d.text((W / 2, H * 0.53), "folgt…", font=font(70), fill=(int(230 * a),) * 3, anchor="mm")
+        if t >= 41.4:
+            im = vote_card(t - 41.4)
         ff.stdin.write(im.tobytes())
         continue
     src = f if os.path.exists(FR % f) else f - 1  # rendered "on twos"
