@@ -26,6 +26,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). **FERTIG: `videos/fahrstuhl_deal_teil2.mp4` (43,5 s)**. Stimmen `audio/fahrstuhl_teil2/01–08.mp3`, Skripte
     `tools/fahrstuhl_scene_teil2.py` + `tools/fahrstuhl_compose_teil2.py` (~43 s). Szenenbau aus Teil-1-Klassenzimmer
     zusammengesetzt (Helper + Klassenzimmer-Block + neue Shots + Tail) → Wiederverwendung klappt.
+  - **Teil 3: Skript fertig** `skripte/fahrstuhl_deal_teil3.md` (Countdown-Falle, 017 = Unbekannte Nummer, roter Gang,
+    „Nur einer passt in den Fahrstuhl"). Neue Stimme 017 (junge Frau) noch wählen. Nächster Schritt: Freigabe → Stimmen → Render.
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
