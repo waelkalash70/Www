@@ -28,7 +28,7 @@ CAPS = [("Er hat… gesprochen.", 1.4, 3.7, WHITE),
         ("Hinter mir ist doch nur…", 32.5, 34.05, WHITE), ("…die Wand.", 34.05, 35.2, WHITE),
         ("Spiel zwei…", 35.8, 38.05, YELLOW), ("…hat bereits begonnen.", 38.05, 40.25, YELLOW)]
 BLACK_RANGES = [(0.0, 1.0), (40.3, 99)]
-BANNERS = [(7.6, 12.6, "029", "AUSGESCHIEDEN.", (255, 60, 50)), (17.4, 24.4, "SPIEL 1", "Noch 09:00 Minuten.", (255, 214, 40))]
+BANNERS = [(7.6, 12.6, "029", "Ausgeschieden.", (255, 60, 50)), (17.4, 24.4, "SPIEL 1", "Wer spricht, verliert.", (255, 214, 40))]
 
 def font(sz):
     return ImageFont.truetype(FONT, sz)

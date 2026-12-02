@@ -23,7 +23,7 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     Skripte `tools/fahrstuhl_scene_lang.py` + `tools/fahrstuhl_compose_lang.py`. Nutzer fand die Stimmen „richtig perfekt".
     Render-Zeit real: ~2 h (on twos).
   - **Teil 2: Skript fertig** in `skripte/fahrstuhl_deal_teil2.md` (029 ausgeschieden, Handy: „Schreiben ist kein Sprechen",
-    neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). Stimmen fertig (`audio/fahrstuhl_teil2/01–08.mp3`), Skripte
+    neue Tür in der Rückwand, „Spiel zwei hat bereits begonnen"). **FERTIG: `videos/fahrstuhl_deal_teil2.mp4` (43,5 s)**. Stimmen `audio/fahrstuhl_teil2/01–08.mp3`, Skripte
     `tools/fahrstuhl_scene_teil2.py` + `tools/fahrstuhl_compose_teil2.py` (~43 s). Szenenbau aus Teil-1-Klassenzimmer
     zusammengesetzt (Helper + Klassenzimmer-Block + neue Shots + Tail) → Wiederverwendung klappt.
   - Nutzer will Teil 1 auf **30–50 s** verlängern, **mit Stimmen**. Skript (13 Zeilen, Sprecher ICH / LAUTSPRECHER / 029)
