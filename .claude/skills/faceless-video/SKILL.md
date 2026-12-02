@@ -59,6 +59,12 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   029 (nervöser junger Mann). Modell eleven_v3 (Audio-Tags wie [whispers]) bzw. eleven_multilingual_v2, Deutsch.
 - Referenz-Analyse der Vorbilder: fast durchgehend Sprache, männlich jung, F0 ≈ 120–170 Hz, dramatisch → typischer ElevenLabs-Klang.
 
+## Kanal-Branding
+- Profilbild-Varianten (Comic-Stil, kreis-tauglich): `profilbild/profil_A_teal.png`, `_B_rot.png`, `_C_fahrstuhl.png`,
+  Generator `tools/profilbild.py` (PIL, 2048 → 1024). Motiv: Kapuzenfigur, Gesicht schwarz, nur große Augen.
+  Nutzer wollte: zur NISCHE passend, nicht an ein Video gebunden (keine Serien-Details wie „−27").
+- Beschreibungs-Formel: POV-Hook + Frage an Zuschauer + „Teil X" + 5 Hashtags (#serienname #pov #storytime #animation #fürdich).
+
 ## Arbeitsablauf
 
 1. **Referenzen analysieren:** `ffprobe` für Länge/Format; Kontaktabzug `ffmpeg -vf "fps=1,scale=300:-1,tile=8x3"`; Detailframes croppen.
