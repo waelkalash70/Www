@@ -98,7 +98,10 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Augenweiß als Emission (sonst graue Augen). Brauen dürfen nicht in den Haaren liegen (Haarkappe nach hinten, y −0.1).
 - Fehler: Tunnel-Kamera vergessen → falscher Shot (Hintergrundfarbe). Nach jedem Set Kamera-Liste prüfen!
   Assistent stand hinter Nachttischlampe → Tür versetzt. Immer Test-Stills von JEDEM Shot vor dem Vollrender.
-- Messi v2 noch offen (gleiche Methode, falls Nutzer will).
+- **Messi v2 fertig:** `videos/pov_messi_v2.mp4` – erzeugt per `tools/mk_messi2.py` (Text-Ersetzungen auf ronaldo2_sets:
+  Stimmen/Timings, gestreiftes Trikot + Bart-Kugeln entlang Kiefer + Schnurrbart, 8 goldene Bälle, Bart-Kratz-Shot,
+  4er-Mauer als toon_chars mit Schutz-Händen, FREISTOSS-Leinwand). Render 29 min. Nutzer bekam Beschreibungen mit 5 #.
+- Workflow-Tipp: Varianten (Ronaldo→Messi) IMMER per Ersetzungs-Skript ableiten (assert count==1) → 10 min statt Stunden.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
