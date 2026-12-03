@@ -46,6 +46,15 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 - Neue Bausteine: `stand()` (stehende Figuren), `person(..., shirt=, num_mat=)`, Stadion-Set mit Tor/Netz/Torwart/
   Zuschauer-Kugeln, Luxus-Villa, Stadiontunnel. Timeline als JSON → nach Stimmen nur Zahlen anpassen.
 
+## Einzelvideo „POV: Du wachst als Messi auf" (03.12.)
+- Abgeleitet aus Ronaldo-Version per Text-Ersetzungen (`tools/messi_body.py`): hellblau-weiß gestreift, Nr. 10, Bart,
+  0.9× kleiner, 8 goldene Bälle, Freistoß mit 4er-Mauer statt Elfmeter. Stimmen `audio/pov_messi/01–09.mp3`.
+  Vote: „Trifft er den Freistoß?" A Traumtor / B In die Mauer.
+- Nutzer ging arbeiten → **unbeaufsichtigte Kette** `tools/pipeline_ronaldo_messi.sh`: rendert/composet beide Videos
+  nacheinander, **fortsetzbar** (`tools/render_resume_start.py` sucht das erste fehlende Bild je Bereich).
+  Laufende Bash-Skripte NIE bearbeiten (Bash liest zeilenweise) → erst killen, dann neu schreiben/starten.
+- Button-Texte auf der Vote-Karte max. ~16 Zeichen bei font 68 (sonst ragen sie über den Rand).
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
