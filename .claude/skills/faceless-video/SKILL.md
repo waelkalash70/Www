@@ -58,6 +58,17 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   durch: Ronaldo ~55 min Render + 2 min Compose, Messi ~57 min + 2 min. Kontaktbogen (fps=0.5, tile 7x3) reicht als QA.
   Bei Fortsetzung („Teil 2“): erst nach dem Ergebnis der A/B-Abstimmung fragen.
 
+## ⭐ NEUER STANDARD-LOOK: „Clean Cel" (seit 03.12., Nutzer: Videos zu „rau", Qualität gefiel nicht)
+- Analyse Vorbilder („Perspektive in Dramen", „Endlose Stockwerke"): **flache, satte Farben, 2-Ton-Cel-Shading,
+  dicke saubere schwarze Linien, KEIN Korn, KEINE Vignette, gestochen scharf** (native 1080×1920).
+- Unsere Fehler: 540×960 hochskaliert (matschig) + Cycles-Rauschen + künstliches Korn (σ=9) + Vignette → „rau".
+- Lösung (`tools/toon_block.py`, Flag `--toon`): jedes Principled-Material → Emission mit
+  Farbe × ColorRamp(CONSTANT, dot(Normal, Lichtrichtung)) [Schatten 0.5/0.5/0.58, Licht 1.0] → Gamma 1.45 (satter).
+  Lichter egal, kein Rauschen → **5 Samples, kein Denoise, direkt 1080×1920**, ~8–10 s/Bild. Outline-Hull ×1.5 dicker.
+  Welt = Nachthimmel-Blau (0.035,0.05,0.16) (sonst schwarzer Himmel im Stadion).
+- Compose: `fx()` gibt Bild unverändert zurück (kein Grain/Vignette), Bitrate 8M/10M.
+- IMMER diesen Look verwenden, außer der Nutzer will ausdrücklich etwas anderes.
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
