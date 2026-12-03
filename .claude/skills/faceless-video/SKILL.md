@@ -37,6 +37,15 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 - **Nutzer-Wunsch:** „Nimm jedes Mal alles in deinen Kopf für die nächsten Gespräche" → nach JEDER Aufgabe/Entscheidung
   diesen Skill aktualisieren und pushen (Stand, Vorlieben, Fehler). Kein Wissen nur im Chat lassen.
 
+## Einzelvideo „POV: Du wachst als Ronaldo auf" (03.12.)
+- Echte Person → Regeln: Cartoon-Figur (keine realistische Abbildung), keine Logos/Vereine/Sponsoren, NICHT seine
+  Stimme klonen (POV = eigene Gedanken mit Daniel-Stimme). Titel-Banner „POV:" am Anfang, A/B-Abstimmung am Ende
+  („Trifft er?" A Tor+SIUUU / B Daneben → Teil 2).
+- Dateien: `tools/ronaldo_body.py` (Szenen, Timeline aus `ronaldo_timeline.json`), `tools/ronaldo_assemble.py`
+  (setzt Helper + body + Tail zusammen), `tools/ronaldo_compose.py`, Stimmen `audio/pov_ronaldo/01–09.mp3`.
+- Neue Bausteine: `stand()` (stehende Figuren), `person(..., shirt=, num_mat=)`, Stadion-Set mit Tor/Netz/Torwart/
+  Zuschauer-Kugeln, Luxus-Villa, Stadiontunnel. Timeline als JSON → nach Stimmen nur Zahlen anpassen.
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
