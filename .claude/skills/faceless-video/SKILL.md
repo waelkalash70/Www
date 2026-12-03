@@ -68,6 +68,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Welt = Nachthimmel-Blau (0.035,0.05,0.16) (sonst schwarzer Himmel im Stadion).
 - Compose: `fx()` gibt Bild unverändert zurück (kein Grain/Vignette), Bitrate 8M/10M.
 - IMMER diesen Look verwenden, außer der Nutzer will ausdrücklich etwas anderes.
+- Nutzer (03.12.): HD-Version gefällt „immer noch nicht ganz, da fehlt was". Kandidaten: lebendige Figuren (Mimik,
+  Mundbewegung, Gesten), volle/detailreiche Sets, Hintergrundmusik, mehr Bewegung. **KEIN Horror, nichts Bedrohliches** –
+  Spannung nur über Neugier/Humor/Wendungen.
 - Ergebnis: `videos/pov_ronaldo_hd.mp4`, `videos/pov_messi_hd.mp4` – je ~17 min Render (≈2,5 s/Bild bei 1080p!) statt ~1 h.
   Pipeline `tools/pipeline_hd.sh`. Alte rauen Versionen (`pov_ronaldo.mp4`/`pov_messi.mp4`) nur noch als Vergleich.
 
