@@ -54,6 +54,9 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   nacheinander, **fortsetzbar** (`tools/render_resume_start.py` sucht das erste fehlende Bild je Bereich).
   Laufende Bash-Skripte NIE bearbeiten (Bash liest zeilenweise) → erst killen, dann neu schreiben/starten.
 - Button-Texte auf der Vote-Karte max. ~16 Zeichen bei font 68 (sonst ragen sie über den Rand).
+- **ERGEBNIS:** beide fertig (`videos/pov_ronaldo.mp4` 39,5 s, `videos/pov_messi.mp4` 40,3 s). Kette lief ohne Eingriff
+  durch: Ronaldo ~55 min Render + 2 min Compose, Messi ~57 min + 2 min. Kontaktbogen (fps=0.5, tile 7x3) reicht als QA.
+  Bei Fortsetzung („Teil 2“): erst nach dem Ergebnis der A/B-Abstimmung fragen.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
