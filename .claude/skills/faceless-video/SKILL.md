@@ -16,7 +16,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Eigene Figur **KICKZ** (grüner Hoodie, orange Cap, Fußball). Testvideo: `videos/kickz_in_this_town_01.mp4`, Skripte `tools/scene.py`, `tools/compose.py`. Nutzer: „war okay".
 - **Format 2 – POV-Storytime-Serie (aktueller Fokus)**: Comic-Look mit schwarzen Outlines, Ich-Perspektive, Cliffhanger, „Teil 1/2/3".
   Vorbilder: „Perspektive in Dramen" (Bus, „REGEL 1"-Banner), „Die endlosen Stockwerke".
-  **Serie: „Der Fahrstuhl-Deal"** (inspiriert von Squid Game): Unbekannte Nummer bietet 10.000 €, Fahrstuhl fährt auf −27,
+  **Serie: „Der Fahrstuhl-Deal"** – ⏸ PAUSIERT seit 03.12. (Nutzer will erst ein anderes Thema; später mit Teil 4
+  fortsetzen: vorher Abstimmung A/B aus Teil-3-Kommentaren erfragen). (inspiriert von Squid Game): Unbekannte Nummer bietet 10.000 €, Fahrstuhl fährt auf −27,
   Aufwachen im Klassenzimmer mit Nummern-Hoodies, „SPIEL 1: Wer zuerst spricht, verliert." Ich = Nr. **031**, Nachbar = Nr. **029**.
   - Teil 1 v1 (15,7 s, ohne Stimme): `videos/fahrstuhl_deal_teil1.mp4`, Skripte `tools/fahrstuhl_*.py`.
   - **Teil 1 LANG (60 s, mit ElevenLabs-Stimmen, 24 fps on twos): `videos/fahrstuhl_deal_teil1_lang.mp4`**,
