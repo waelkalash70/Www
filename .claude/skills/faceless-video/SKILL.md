@@ -68,6 +68,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Welt = Nachthimmel-Blau (0.035,0.05,0.16) (sonst schwarzer Himmel im Stadion).
 - Compose: `fx()` gibt Bild unverändert zurück (kein Grain/Vignette), Bitrate 8M/10M.
 - IMMER diesen Look verwenden, außer der Nutzer will ausdrücklich etwas anderes.
+- Ergebnis: `videos/pov_ronaldo_hd.mp4`, `videos/pov_messi_hd.mp4` – je ~17 min Render (≈2,5 s/Bild bei 1080p!) statt ~1 h.
+  Pipeline `tools/pipeline_hd.sh`. Alte rauen Versionen (`pov_ronaldo.mp4`/`pov_messi.mp4`) nur noch als Vergleich.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
