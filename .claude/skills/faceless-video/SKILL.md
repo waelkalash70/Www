@@ -74,6 +74,19 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 - Ergebnis: `videos/pov_ronaldo_hd.mp4`, `videos/pov_messi_hd.mp4` – je ~17 min Render (≈2,5 s/Bild bei 1080p!) statt ~1 h.
   Pipeline `tools/pipeline_hd.sh`. Alte rauen Versionen (`pov_ronaldo.mp4`/`pov_messi.mp4`) nur noch als Vergleich.
 
+## Testszene „lebendig + volle Räume" (03.12., Nutzer wollte Punkt 1+2 testen)
+- `videos/test_lebendig.mp4` (9 s): Assistent aus Ronaldo-Video als **ausdrucksstarke Figur** in **voller Villa**.
+- `tools/lively_body.py` → `toon_char()`: Rig aus Empties (Hüften, Wirbelsäule, Schulter/Ellbogen, Kopf), Augen-Empties
+  (Blinzeln = Skalierung z 0.08), Augenbrauen (lift/tilt/asym → Emotion), Mund-Empty (Skalierung = offen) mit Zunge,
+  Bäckchen, Nase, Haare (spiky/bun/bald), Kochmütze. Helfer: `lipsync()` (RMS der MP3 pro Frame → Mund),
+  `blink()`, `brows()`, `arm()`, `walk()`, `idle()`. Blob-Schatten (Name „pl…" → keine Outline).
+- Volle Villa: Dielenboden, Teppich, Sofa+Katze (Schwanz wedelt), Couchtisch mit Obst/Büchern, Stehlampe, Bilder,
+  Bücherregal, Pokale, gerahmtes Trikot, Küche mit Koch (schneidet, schaut hoch), Putzkraft mit Besen läuft durchs Bild,
+  Deckenventilator dreht, Fenster mit Bäumen/Hügeln/Wolken. Decke als Emission (sonst grau im Toon-Shading).
+- Fehler: Text „7" mit rot z=π ist gespiegelt → rot=(π/2,0,0). Haare dürfen Brauen nicht verdecken (Haar-Kappe hoch/hinten).
+  Geschlossener Mund rot = „Lippenstift" → dunkel + schmal (0.7,1,0.1). Lachen mit zusammengekniffenen Augen wirkt müde.
+- Render: 216 Bilder auf Einsen, 1080p, ~4 s/Bild (~15 min).
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
