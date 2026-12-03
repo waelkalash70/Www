@@ -87,6 +87,19 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Geschlossener Mund rot = „Lippenstift" → dunkel + schmal (0.7,1,0.1). Lachen mit zusammengekniffenen Augen wirkt müde.
 - Render: 216 Bilder auf Einsen, 1080p, ~4 s/Bild (~15 min).
 
+## Ronaldo v2 (03.12.) – „erstes Video, aber mit mehr Details" → `videos/pov_ronaldo_v2.mp4`
+- Nutzer-Feedback zur Testszene: „Für ein Schlafzimmer sind da schon viele Leute" → **Personen nur, wo es logisch ist**
+  (Schlafzimmer: nur Assistent + Spiegelbild; Tunnel: Mitspieler/Schiri; Stadion: Publikum, Torwart, Spieler).
+- Sets: `tools/ronaldo2_sets.py` (Meerblick mit Palmen/Yacht, Marmorboden, Kassettendecke, Nachttische, Wecker, Deko;
+  Tunnel mit Mitspielern; Stadion mit Körper-Publikum das springt, Fahnen, Werbebanden ohne Marken, Leinwand).
+  Zusammenbau: Helper-Kopf aus `scene_ronaldo_toon.py` + Helfer aus `lively_body.py` (envelope…idle) + Sets + Tail
+  → `scene_ronaldo2.py`. Render 27 min (on twos, 1080p). Pipeline `tools/pipeline_r2.sh`.
+- Toon-Licht weicher: dot*0.5+0.5, Schwelle 0.32 (seitlich stehende Figuren sonst komplett im Schatten).
+  Augenweiß als Emission (sonst graue Augen). Brauen dürfen nicht in den Haaren liegen (Haarkappe nach hinten, y −0.1).
+- Fehler: Tunnel-Kamera vergessen → falscher Shot (Hintergrundfarbe). Nach jedem Set Kamera-Liste prüfen!
+  Assistent stand hinter Nachttischlampe → Tür versetzt. Immer Test-Stills von JEDEM Shot vor dem Vollrender.
+- Messi v2 noch offen (gleiche Methode, falls Nutzer will).
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,

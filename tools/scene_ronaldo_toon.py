@@ -564,8 +564,11 @@ if TOON:
             ramp = nt.nodes.new("ShaderNodeValToRGB"); cr = ramp.color_ramp
             cr.interpolation = "CONSTANT"
             cr.elements[0].position = 0.0; cr.elements[0].color = (0.5, 0.5, 0.58, 1)
-            cr.elements[1].position = 0.12; cr.elements[1].color = (1, 1, 1, 1)
-            nt.links.new(dot.outputs["Value"], ramp.inputs["Fac"])
+            cr.elements[1].position = 0.32; cr.elements[1].color = (1, 1, 1, 1)
+            madd = nt.nodes.new("ShaderNodeMath"); madd.operation = "MULTIPLY_ADD"
+            madd.inputs[1].default_value = 0.5; madd.inputs[2].default_value = 0.5
+            nt.links.new(dot.outputs["Value"], madd.inputs[0])
+            nt.links.new(madd.outputs[0], ramp.inputs["Fac"])
             mix = nt.nodes.new("ShaderNodeMix"); mix.data_type = "RGBA"; mix.blend_type = "MULTIPLY"
             mix.inputs["Factor"].default_value = 1.0
             if src: nt.links.new(src, mix.inputs[6])

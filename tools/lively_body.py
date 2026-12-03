@@ -61,7 +61,7 @@ def toon_char(loc, rot_z, skin, hair_col, shirt_col, pants_col, hair="spiky", ha
     C["eyes"] = []
     for sx in (-1, 1):
         e = empty((sx * 0.07, 0.165, 0.23), parent=H)
-        sphere(0.055, (0, 0, 0), WHITE, e, scale=(1, 0.45, 1.2))
+        sphere(0.055, (0, 0, 0), mat((0.97, 0.97, 0.97), emit=1.0), e, scale=(1, 0.45, 1.2))
         sphere(0.024, (0, 0.023, -0.006), BLACK, e, scale=(1, 0.5, 1.1))
         C["eyes"].append(e)
     # brows
