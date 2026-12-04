@@ -155,6 +155,13 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - Hochformat-Breite am Motiv ≈ Abstand·13,5/Brennweite → Totale braucht Kamera weit weg oder Figuren nah am Zentrum.
   - Compose-Test während Render: nur bis zu fertigen Frames (`T_END` kürzen), sonst halb geschriebenes PNG → Absturz.
   - `rm` mit relativen Pfaden wird geblockt → neue Check-Ordner anlegen statt löschen.
+- **Hund-Video ging „bisschen viral"** → Nutzer wollte Katzen-Version (04.12.): `videos/in_this_town_katze.mp4`
+  „nobody can pet the cat… except me" → „Now she's my goalkeeper". Riesen-Fluffkatze (`cat()` in `tools/town_cat.py`,
+  gleiche Dict-Keys wie `dog()` → wag/ears/paw/dbrows funktionieren) wohnt im Tor auf Kissen, dreht beleidigt die Nase
+  weg („HMPF!", NICHT fauchen – nichts Bedrohliches), hält 2 Schüsse (Sprung + Pfoten hoch), am Ende Torwart-Handschuhe.
+  Trick: Ball nach dem Fangen = zweiter Ball als Kind des Körpers (Skalierung 1/SC), Flugball ausblenden.
+  Erfolgsformel der Reihe: Tier, vor dem/mit dem alle Probleme haben → KICKZ! ×3 → Tier wird Teil vom Team.
+  Weitere Ideen: Papagei (klaut Bälle), Ente, Oma mit Gehstock, Polizist, Lehrer.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
