@@ -63,7 +63,7 @@ def sfx(A):
                 A.add(A.music, A.tone(55, 0.2, 0.003, 0.08), t, 0.9)
         else:
             if mel[i % len(mel)]:
-                A.add(A.music, A.tone(mel[i % len(mel)], 0.22, 0.002, 0.08) + 0.4 * A.tone(mel[i % len(mel)] * 2, 0.15, 0.002, 0.04), t, 0.55)
+                A.add(A.music, A.tone(mel[i % len(mel)], 0.22, 0.002, 0.08) + 0.4 * A.tone(mel[i % len(mel)] * 2, 0.22, 0.002, 0.04), t, 0.55)
             if i % 4 == 0:
                 A.add(A.music, A.tone(bass[(i // 8) % 4], 0.35, 0.003, 0.14), t, 0.75)
             if i % 4 == 2:

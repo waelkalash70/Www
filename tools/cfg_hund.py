@@ -41,7 +41,7 @@ def sfx(A):
     x = np.arange(int(0.6 * sr)) / sr                       # comedic slide-whistle on "REDEN?!"
     A.add(A.sfx, np.sin(2 * np.pi * np.cumsum(600 + 900 * x / 0.6) / sr) * np.sin(np.pi * x / 0.6), 9.3, 0.25)
     for k, f in enumerate((196, 185, 175)):                  # "dun dun duuun" – keine Katze
-        A.add(A.sfx, A.tone(f, 0.5 if k < 2 else 1.1, 0.005, 0.3 if k < 2 else 0.6) + 0.5 * A.tone(f * 2, 0.5, 0.005, 0.2), 19.85 + k * 0.32, 0.6)
+        A.add(A.sfx, A.tone(f, 0.5 if k < 2 else 1.1, 0.005, 0.3 if k < 2 else 0.6) + 0.5 * A.tone(f * 2, 0.5 if k < 2 else 1.1, 0.005, 0.2), 19.85 + k * 0.32, 0.6)
     x = np.arange(int(3.2 * sr)) / sr                       # robot vacuum hum
     A.add(A.sfx, (0.5 * np.sin(2 * np.pi * 180 * x) + 0.3 * A.noise(3.2, 20)[: len(x)]) * np.minimum(1, x / 0.3) * np.minimum(1, (3.2 - x) / 0.3), 22.4, 0.25)
     A.add(A.sfx, A.tone(140, 0.15, 0.001, 0.04), 24.45, 0.6)
@@ -60,7 +60,7 @@ def sfx(A):
     t, i = 0.0, 0
     while t < 34.8:
         if mel[i % len(mel)]:
-            A.add(A.music, A.tone(mel[i % len(mel)], 0.25, 0.002, 0.07) + 0.3 * A.tone(mel[i % len(mel)] * 2, 0.2, 0.002, 0.04), t, 0.6)
+            A.add(A.music, A.tone(mel[i % len(mel)], 0.25, 0.002, 0.07) + 0.3 * A.tone(mel[i % len(mel)] * 2, 0.25, 0.002, 0.04), t, 0.6)
         if i % 4 == 0:
             A.add(A.music, A.tone(bass[(i // 8) % 4], 0.3, 0.003, 0.12), t, 0.7)
         t += 0.19; i += 1
