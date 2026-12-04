@@ -103,6 +103,34 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   4er-Mauer als toon_chars mit Schutz-Händen, FREISTOSS-Leinwand). Render 29 min. Nutzer bekam Beschreibungen mit 5 #.
 - Workflow-Tipp: Varianten (Ronaldo→Messi) IMMER per Ersetzungs-Skript ableiten (assert count==1) → 10 min statt Stunden.
 
+## Virale Einzelvideos (04.12.) – „virale Themen, 2–3 Videos bis morgen"
+- Themen: **Opa ist der Weihnachtsmann** (`videos/pov_weihnachtsmann.mp4`), **Hund kann plötzlich reden**
+  (`videos/pov_hund.mp4`), **24 Std. unendlich Geld** (`videos/pov_geld.mp4`). Je 9 Sprachzeilen, 34–41 s + 5 s Abstimmung.
+- Neue Stimmen: Opa/Weihnachtsmann **Michael** `bnjd87r5oqVBkOomZrOi`, Hund **Quirky** `c1YSMMQ84caSehTDZA4J`,
+  Autoverkäufer **Rupert** `ePq0nhpHQHo8zKNrjiFX`; Erzählerin/magisches Sparschwein = Ramona (gelbe Untertitel).
+- **Generischer Baukasten (spart Stunden):**
+  - `tools/viral_common.py` (blob, yaw_cam, styled_hair, plant, panel, `cone`, `linear`, `face(p,t)` = rot_z zum Ziel,
+    `sparkles` = Magie-Funkeln, `blinks` = nur Blinzeln) + `tools/<thema>_sets.py` + `tools/mk_viral.py SETS TL.json NF OUT`
+    → fertige Szene. Timeline als JSON (`s1…sN`, `end`).
+  - `tools/compose_viral.py CFG OUT` mit Config-Datei (`cfg_*.py`: FRAMES, VOICE, VO, CAPS, T_BLACK, T_END, BANNER,
+    VOTE=(Frage, A, B), optional SHAKE, CAP_Y, sfx(A) mit Helfern tone/bell/jingle/whoosh/noise, Musik in A.music).
+  - Pipelines verkettet: `pipeline_h.sh` wartet auf `pipeline_x.done` usw. → alle Videos laufen nacheinander durch.
+- Neue Figuren: `dog()` (sitzender Hund mit Augen/Brauen/Mund/Schlappohren/Schwanz → lipsync/blink/eyes_scale gehen),
+  `piggy()` (goldenes fliegendes Sparschwein mit Flügeln), `reindeer()`, `car()`, `santa_hat()`, `present()`.
+- **Fehler/Lektionen:**
+  - `idle()` über den ganzen Zeitraum ÜBERSCHREIBT gekeyte Posen (Rücken/Kopf springen zurück) → bei gekeyten Figuren
+    nur `blinks()` benutzen. Render deshalb einmal neu gestartet.
+  - Hund-Ohren: Rotation y mit −sx (sonst stecken sie im Kopf, Hull-Gekritzel). Kopf rot x NEGATIV = nach unten schauen.
+  - Text-Lesbarkeit: (π/2,0,0) von −Y, (π/2,0,π/2) von +X, (π/2,0,−π/2) von −X. Für Text vor Figur: rot_z = face()+π.
+  - `--set` löscht alles >15 m vom Set-Zentrum → Himmel/Häuser hinter Fenstern innerhalb von 15 m bauen.
+  - Lichtkegel als Kegel-Mesh sind im Toon-Look undurchsichtig → stattdessen leuchtender Torus-Ring am Boden.
+  - Glasscheiben nicht als Box (blockiert Sicht) – nur Sprossen bauen.
+  - Gegenstand in Figurhand (Mütze/Geschenk) an `el*` hängen; aufrecht halten: rot x ≈ −Unterarmwinkel.
+  - POV-Requisiten (Sack, Karte) klein & weit (z −0,6…−0,8), sonst verdecken sie das halbe Bild.
+  - Fredoka hat kein „∞" → im 3D-Text Wörter nutzen; Inter (Handy-UI) kann ∞.
+  - Test-Renders parallel zur Pipeline verlangsamen sie (4 Kerne) → Stills vor dem Start fertig machen.
+- Render-Zeit: ~4 s/Bild (1080p, 5 Samples, on twos) → ~30 min pro 40-s-Video.
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
