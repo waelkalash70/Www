@@ -129,6 +129,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - POV-Requisiten (Sack, Karte) klein & weit (z −0,6…−0,8), sonst verdecken sie das halbe Bild.
   - Fredoka hat kein „∞" → im 3D-Text Wörter nutzen; Inter (Handy-UI) kann ∞.
   - Test-Renders parallel zur Pipeline verlangsamen sie (4 Kerne) → Stills vor dem Start fertig machen.
+  - SFX-Summen `tone(a, 0.25) + tone(b, 0.2)` crashen (ungleiche Längen) → gleiche Dauer; Audio-Teil von compose
+    vorab testen (exec bis zum Video-Teil). Ergebnis: alle 3 Videos in ~1,5 h fertig, gesendet mit Beschreibung + 5 #.
 - Render-Zeit: ~4 s/Bild (1080p, 5 Samples, on twos) → ~30 min pro 40-s-Video.
 
 ## Stimmen / ElevenLabs
