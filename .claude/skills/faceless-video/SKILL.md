@@ -175,6 +175,26 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     „Bestellt!"-Screen war zu früh sichtbar. Handy-Screens aus der ersten visible-Liste ausschließen.
   - Kamera nie hinter Wand (Wand Hund-Küche bei y −3,05) → Still zeigte nur Wandfarbe.
 
+## Grusel-POV „2 Uhr nachts – Ziegenfüße" (04.12., Idee vom Nutzer) → `videos/pov_ziegenfuss.mp4`
+- Story vom Nutzer: Mann wartet 2 Uhr nachts auf den Bus, alte Frau in Schwarz (Haare vorm Gesicht) hat **Ziegenhufe**,
+  er rennt zur nächsten Haltestelle, Busfahrer grinst: „Meinst du… solche Füße?" (auch Hufe). „Kein Netz" erklärt,
+  warum er nicht die Polizei ruft → als Handy-Sperrbildschirm gezeigt (`ui_z.py`).
+- Grusel nur, weil der Nutzer es ausdrücklich wollte: **Cartoon, kein Blut, kein Jumpscare-Gesicht** (Gesicht bleibt
+  hinter Haaren, nur ein Augen-Glanzpunkt). Spannung über Ton: Laternen-Flackern, Herzschlag (schneller werdend),
+  Huf-Klacken, Stinger, Stille vor dem Fahrer-Satz.
+- Stimmen: Erzähler **Daniel** (geflüstert, `[whispering]`, `[terrified gasp]`), Fahrer **Rupert** `ePq0nhpHQHo8zKNrjiFX`
+  (`[slow, creepy whisper, grinning]`) – rote Untertitel für den Fahrer.
+- Dateien: `tools/zf_sets.py` (Nacht-Straße, Haltestelle mit grün-gelbem H-Schild, Laternen mit Lichtkegel-Scheiben,
+  Sterne, Mond) + `tools/zf_anim.py` (Frau, Bus N7, Fahrer, Kameras) → `cat zf_sets.py zf_anim.py > zfb_sets.py`,
+  `mk_viral.py zfb_sets.py zf_timeline.json 43.0 scene_zf.py`. Compose: `compose_creepy.py` = compose_viral +
+  `FLICKER` (a, b, Helligkeit), Vignette + Blau-Tönung, `BANNER_COL`.
+- `goat_leg(parent, top, s)` = Fellbüschel, nach hinten geknicktes Sprunggelenk, gespaltener schwarzer Huf.
+- Lektionen: Beine **unter einem Rock sieht man von oben nie** (Sichtlinie) → Hufe VOR die Saumkante setzen.
+  Klotzige Box-Haare wirken wie Tür → lange Haarsträhnen aus gestreckten Kugeln. Sitzende Figur: Default-Beine von
+  `toon_char` löschen (Kinder der hip-Empties) und eigene Ober-/Unterschenkel bauen. Bus innen hohl: Fensterband als
+  2 Lagen (außen gelb leuchtend, innen dunkel). Flackern = 2 Lampen-Objekte (an/aus) per `visible()` + gleiche
+  Zeiten als FLICKER im Compose.
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
