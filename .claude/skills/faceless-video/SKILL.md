@@ -162,6 +162,18 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Trick: Ball nach dem Fangen = zweiter Ball als Kind des Körpers (Skalierung 1/SC), Flugball ausblenden.
   Erfolgsformel der Reihe: Tier, vor dem/mit dem alle Probleme haben → KICKZ! ×3 → Tier wird Teil vom Team.
   Weitere Ideen: Papagei (klaut Bälle), Ente, Oma mit Gehstock, Polizist, Lehrer.
+- **ACHTUNG Missverständnis:** „das Video mit dem Hund" meinte der Nutzer **POV: Dein Hund kann plötzlich reden (Pizza)**
+  – das hat die MEISTEN LIKES! Bei Unklarheit kurz nachfragen, welches Video gemeint ist.
+- **POV: Deine Katze kann plötzlich reden** (`videos/pov_katze.mp4`, 39,4 s + 5 s Abstimmung „Sushi für alle! / Trockenfutter!"):
+  gleiche Struktur wie der Hund (Füttern → Beschwerde → „Du kannst REDEN?!" → Geständnisse → Wunsch-Traumblase →
+  bestellt mit meinem Handy), aber eigene Katzen-Gags: Diva-Königin Mimi (Stimme **Svenja** `Oc5UVi4FUMPcknLZZaiS`,
+  lila Untertitel), Thunfisch-Dose, schiebt Napf weg, Pfote lecken, versteckte Socken (Kratzbaum-Höhle, TV, Pflanze,
+  Obstschale), schubst Glas mit Glubschaugen vom Tisch („hat mich komisch angeguckt"), Sushi-Traum, „SUSHI EXPRESS"-App
+  (bezahlt mit „Karte vom Personal"). Aufbau: `katze_head + town_dogfn + katze_catfn + katze_set + katze_anim` (Set =
+  Hund-Küche per Ersetzungs-Skript, Fleck/Staubsauger raus).
+  - Bug gefunden (auch im Hund-Video!): `visible()` zweimal auf dasselbe Objekt → die erste Range bleibt aktiv →
+    „Bestellt!"-Screen war zu früh sichtbar. Handy-Screens aus der ersten visible-Liste ausschließen.
+  - Kamera nie hinter Wand (Wand Hund-Küche bei y −3,05) → Still zeigte nur Wandfarbe.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
