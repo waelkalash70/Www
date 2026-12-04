@@ -11,7 +11,7 @@ T_END = 13.8
 SHAKE = [(7.6, 7.8)]
 MUSIC_GAIN = 0.16
 SFX_GAIN = 0.5
-CAP_Y = lambda t: 0.15 if 5.2 <= t < 8.4 else 0.70
+CAP_Y = lambda t: 0.15 if (5.2 <= t < 8.4 or t >= 11.4) else 0.70
 
 def sfx(A):
     import numpy as np
