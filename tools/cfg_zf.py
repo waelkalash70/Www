@@ -39,7 +39,7 @@ def sfx(A):
         for k in range(3):
             A.add(A.sfx, A.tone(4300, 0.035, 0.002, 0.01), t + k * 0.06, 0.05)
         t += rr.uniform(0.7, 1.6)
-    for a, b in FLICKER[:13]:                                                # lamp buzz/click
+    for a, b, _ in FLICKER[:13]:                                                # lamp buzz/click
         A.add(A.sfx, A.tone(120, b - a, 0.002, 0.2) * np.sign(np.sin(2 * np.pi * 120 * np.arange(int((b - a) * sr)) / sr)) * 0.5, a, 0.25)
         A.add(A.sfx, A.noise(0.02) * 0.5, a, 0.2); A.add(A.sfx, A.noise(0.02) * 0.5, b, 0.2)
     x = np.arange(int(2.5 * sr)) / sr                                         # sting when she appears
@@ -51,7 +51,7 @@ def sfx(A):
         A.add(A.sfx, A.tone(55, 0.18, 0.004, 0.06), t, 0.9); A.add(A.sfx, A.tone(50, 0.18, 0.004, 0.06), t + 0.2, 0.7)
         t += per; per = max(0.5, per * 0.96)
     for t in (23.0, 24.2, 41.9, 42.35):                                      # hoof clacks
-        A.add(A.sfx, A.tone(950, 0.06, 0.0005, 0.015) + 0.6 * A.tone(1400, 0.05, 0.0005, 0.01), t, 0.9)
+        A.add(A.sfx, A.tone(950, 0.06, 0.0005, 0.015) + 0.6 * A.tone(1400, 0.06, 0.0005, 0.01), t, 0.9)
     x = np.arange(int(1.2 * sr)) / sr                                         # hit on "Ziegenhufe!"
     A.add(A.sfx, (A.tone(38, 1.2, 0.002, 0.5) + 0.4 * A.noise(1.2, 3) * np.exp(-x / 0.1)), 25.64, 1.0)
     A.add(A.sfx, sum(np.sin(2 * np.pi * f * x) for f in (622, 659, 698)) * np.exp(-x / 0.5) * 0.3, 25.64, 0.6)
