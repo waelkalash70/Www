@@ -133,6 +133,29 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     vorab testen (exec bis zum Video-Teil). Ergebnis: alle 3 Videos in ~1,5 h fertig, gesendet mit Beschreibung + 5 #.
 - Render-Zeit: ~4 s/Bild (1080p, 5 Samples, on twos) → ~30 min pro 40-s-Video.
 
+## „In this town"-Trend (04.12.) – KICKZ im neuen Clean-Cel-Look
+- Videos: `videos/in_this_town_handy.mp4` („everyone is on their phone… except me" → am Ende spielen alle Fußball,
+  Handys liegen auf der Bank) und `videos/in_this_town_hund.mp4` („everyone is scared of the dog… except me" →
+  Riesen-Fluffhund macht Kopfball, trägt am Ende grünes KICKZ-Halstuch, „Now he's on my team").
+  Je ~14 s, Englisch (Trend-Format), Stimme Daniel (`audio/town/*.mp3`), „KICKZ! KICKZ! KICKZ!" in beiden wiederverwendet.
+- Aufbau: `tools/town_base.py` (gemeinsames Stadt-Set: Platz, Straße, Häuserzeile mit Schildern BÄCKEREI/CAFÉ/KIOSK/EIS,
+  Wimpelketten, Bäume, Laternen, Brunnen, Café-Schirme, Himmel/Wolken) + Figuren-Helfer: `kickz()` (grüner Hoodie,
+  orange Cap, „K"), `townie(k)` (bunte Passanten), `football()`, `ball_path()` (ballistische Flugbahn zwischen
+  Kontakten, Frame für Frame gekeyt), `roll()`, `foot_world()` (Fußposition für Kicks), `kick()`, `stroll()` (Gehen OHNE
+  Schulter-Keys → Handy-Arm bleibt oben), `phone()/hold_phone()/drop_phone()`, `teleport()` (harter Sprung an Schnitt).
+  Szene = `cat town_base.py [town_dogfn.py] town_<x>.py > sets` → `mk_viral.py`.
+- `tools/compose_town.py`: Wort-für-Wort-Pop-Captions (CAPS = (Text, a, b, Farbe, Größe)), keine Banner/Abstimmung,
+  eigener Trend-Beat (`A.beat`: Kick/Clap/Hats/Bass/Pluck-Hook, `drop=[(a,b)]` = Musik-Pause für Pointen) und
+  SFX-Helfer `A.thump` (Ballkontakt), `A.boing`, `A.ping` (Handy), `A.wuff` (Bellen). Ende blendet Ton kurz aus (Loop).
+- Lektionen:
+  - Arm-Rotation: hängender Arm → y dreht seitlich; nach vorne/oben gehobener Arm → seitlich über z (L nach innen = z−)
+    bzw. bei hochgerecktem Arm über y mit umgekehrtem Vorzeichen (L nach außen = y−).
+  - Hund vor `dog_run` braucht Start-Key der Rotation (sonst steht er schon vorher gedreht → Rücken zur Kamera).
+  - Captions bei Jonglier-/Kick-Shots nach oben (CAP_Y 0.15), sonst verdecken sie Ball + Füße.
+  - Hochformat-Breite am Motiv ≈ Abstand·13,5/Brennweite → Totale braucht Kamera weit weg oder Figuren nah am Zentrum.
+  - Compose-Test während Render: nur bis zu fertigen Frames (`T_END` kürzen), sonst halb geschriebenes PNG → Absturz.
+  - `rm` mit relativen Pfaden wird geblockt → neue Check-Ordner anlegen statt löschen.
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
