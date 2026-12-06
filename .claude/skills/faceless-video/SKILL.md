@@ -194,6 +194,18 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   `toon_char` löschen (Kinder der hip-Empties) und eigene Ober-/Unterschenkel bauen. Bus innen hohl: Fensterband als
   2 Lagen (außen gelb leuchtend, innen dunkel). Flackern = 2 Lampen-Objekte (an/aus) per `visible()` + gleiche
   Zeiten als FLICKER im Compose.
+- **Feedback v2 (06.12.):** Video gefiel sehr. Geändert wurde:
+  - Die Frau stand am Seitenteil der Haltestelle und wirkte damit „verbunden“ (Buckel). Jetzt steht sie frei bei
+    x −2,3 und der Buckel ist kleiner. **Figuren immer mindestens 0,5 m von Wänden und Pfosten entfernt.**
+  - Das Gesicht soll man „ein bisschen erkennen, aber auch nicht“: halb sichtbar zwischen Strähnen, mit eingefallenen
+    Augenhöhlen, einer leuchtenden Pupille, spitzer Nase, schiefem dünnen Mund und Falten. Eine Strähne liegt quer
+    über dem zweiten Auge.
+  - Nach dem Rennen kommt eine Verschnauf-Szene. Daniel spricht `06b` „[out of breath, panting heavily] Hah… hah…
+    Okay… okay… Ich hab's geschafft… Sie ist weg.“ (7,4 s). Bild: POV vornübergebeugt, Hände auf den Knien (an die
+    Kamera gehängt), die Kamera wippt mit dem Atem. Danach richtet er sich auf, schaut zurück, die Straße ist leer,
+    und dann kommt der Bus.
+  - Alles ab 32,25 s wurde per Regex auf `F(x)` im Bus-Teil um +7,6 s verschoben. Der Bus kommt jetzt bei 40,6 s an.
+    Video: 50,6 s plus Abstimmung, also 56 s.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
