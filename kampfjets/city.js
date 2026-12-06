@@ -11,10 +11,23 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(1); renderer.setSize(W, H);
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.getElementById('stage').prepend(renderer.domElement);
-const effect = new OutlineEffect(renderer, { defaultThickness: 0.0042, defaultColor: [0.04, 0.04, 0.045] });
+const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, type: THREE.HalfFloatType });
+const postMat = new THREE.ShaderMaterial({ uniforms: { tDiffuse: { value: rt.texture }, k: { value: 0.26 } },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv=uv; gl_Position=vec4(position.xy,0.,1.); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float k; varying vec2 vUv;
+  void main(){ vec2 a=vec2(0.5625,1.0); vec2 p=(vUv-0.5)*a; float rm=dot(0.5*a,0.5*a); float z=1.0/(1.0+k*rm);
+    vec2 q=p*(1.0+k*dot(p,p))*z; vec2 uv=q/a+0.5; vec3 c=texture2D(tDiffuse,uv).rgb;
+    float v=smoothstep(0.85,0.25,length(p)); c*=mix(0.82,1.0,v); gl_FragColor=vec4(c,1.0);
+    #include <colorspace_fragment>
+  }` });
+postMat.userData.outlineParameters = { visible: false };
+const postScene = new THREE.Scene(); postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+const effect = new OutlineEffect(renderer, { defaultThickness: 0.0058, defaultColor: [0.04, 0.04, 0.045] });
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0xd3e0e8, 90, 520);
+scene.fog = new THREE.Fog(0xd0d9dc, 80, 480);
 const camera = new THREE.PerspectiveCamera(60, W / H, 0.05, 4000);
 
 // ---------- Helfer ----------
@@ -25,8 +38,8 @@ const ease = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 const seg = (T, a, b) => ease((T - a) / (b - a));
 
-const gm = new THREE.DataTexture(new Uint8Array([105, 105, 105, 255, 160, 160, 160, 255, 215, 215, 215, 255, 255, 255, 255, 255]), 4, 1);
-gm.minFilter = gm.magFilter = THREE.NearestFilter; gm.needsUpdate = true;
+const gm = new THREE.DataTexture(new Uint8Array([118, 118, 118, 255, 150, 150, 150, 255, 196, 196, 196, 255, 236, 236, 236, 255, 255, 255, 255, 255]), 5, 1);
+gm.minFilter = gm.magFilter = THREE.LinearFilter; gm.needsUpdate = true;
 const matCache = {};
 function M(color, extra = {}, key = '') {
   const k = color + key + JSON.stringify(extra);
@@ -77,7 +90,7 @@ const skyMat = new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: {},
   vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }',
-  fragmentShader: 'varying vec3 vP; void main(){ float h=clamp(vP.y,0.,1.); vec3 top=vec3(0.36,0.60,0.86); vec3 hor=vec3(0.84,0.90,0.94); vec3 c=mix(hor,top,pow(h,0.55)); gl_FragColor=vec4(c,1.); }'
+  fragmentShader: 'varying vec3 vP; void main(){ float h=clamp(vP.y,0.,1.); vec3 top=vec3(0.47,0.64,0.80); vec3 hor=vec3(0.83,0.88,0.89); vec3 c=mix(hor,top,pow(h,0.6)); gl_FragColor=vec4(pow(c,vec3(2.2)),1.); }'
 });
 skyMat.userData.outlineParameters = { visible: false };
 const sky = new THREE.Mesh(new THREE.SphereGeometry(3000, 32, 16), skyMat); scene.add(sky);
@@ -109,7 +122,7 @@ for (const s of [-1, 1]) for (let z = Z0; z > Z1; z -= 6) { if (CROSS.some(([a, 
 for (const [a, b] of CROSS) { for (let x = -4.4; x < 4.5; x += 1.1) addBox('#f4f2ec', 0.6, 0.02, 3.2, x, 0.035, a + 2.2); }
 
 // ---------- Gebäude ----------
-const WALL = ['#e9d8b4', '#d9a48a', '#bcc9c9', '#e6c9c6', '#f1e7cf', '#adbb9c', '#d8c09a', '#c7b7d0', '#e3b67f', '#cfd6dc'];
+const WALL = ['#d8ccb0', '#c9a596', '#b5c0bd', '#d6c3bd', '#e3dccb', '#a9b39c', '#cdbb9d', '#bdb4c2', '#d4b48e', '#c5cbcd'];
 const ROOF = ['#8f4a3a', '#a0553e', '#5d646b', '#6f4a3c'];
 const SHOPS = [['BÄCKEREI', '#7a4a2a', '#e9c27a'], ['CAFÉ', '#2f4a3a', '#f0e8d0'], ['APOTHEKE', '#2f7a3f', '#ffffff'], ['KIOSK', '#1f3f7a', '#ffd84a'], ['MODE', '#222', '#f3f3f3'],
   ['BLUMEN', '#7a2f4f', '#ffe0ea'], ['DÖNER', '#a8322a', '#ffe9a8'], ['OPTIKER', '#344', '#bfe'], ['FRISEUR', '#523', '#fda'], ['BUCHHANDLUNG', '#3a2f22', '#f0d9a8'], ['SUPERMARKT', '#c0392b', '#fff'], ['ELEKTRO', '#1b4f72', '#fff']];
@@ -285,7 +298,8 @@ function person(o) {
   const chest = new THREE.Group(); chest.position.y = 0.04; hips.add(chest); P.chest = chest;
   mesh(caps(0.19, 0.3), top, chest, [0, 0.31, 0], [0, 0, 0], [1.32, 1, 0.82]);
   mesh(BOX, M('#1a1a1a'), chest, [0, 0.33, 0.158], [0, 0, 0], [0.018, 0.48, 0.01], false);
-  mesh(new THREE.TorusGeometry(0.1, 0.045, 10, 22), top, chest, [0, 0.63, -0.01], [Math.PI / 2, 0, 0], [1.15, 1.2, 1]);
+  mesh(new THREE.TorusGeometry(0.115, 0.05, 10, 22), top, chest, [0, 0.64, -0.03], [Math.PI / 2 - 0.35, 0, 0], [1.2, 1.25, 1]);
+  mesh(SPH, top, chest, [0, 0.66, -0.17], [0.5, 0, 0], [0.17, 0.12, 0.07]);
   mesh(CYL, M(o.shirt || '#efe9dc'), chest, [0, 0.62, 0.02], [0, 0, 0], [0.085, 0.04, 0.08], false);
   if (o.backpack) {
     mesh(new THREE.CapsuleGeometry(0.15, 0.2, 4, 10), M('#1c1c1f'), chest, [0, 0.33, -0.22], [0, 0, 0], [1.25, 1, 0.6]);
@@ -304,26 +318,26 @@ function person(o) {
   }
   P.arms = arms;
   // Hals + Kopf
-  mesh(CYL, skin, chest, [0, 0.69, 0], [0, 0, 0], [0.05, 0.16, 0.05]);
-  const head = new THREE.Group(); head.position.y = 0.74; chest.add(head); P.head = head;
-  const hc = new THREE.Group(); hc.position.y = 0.19; head.add(hc); P.hc = hc;
-  mesh(SPH, skin, hc, [0, 0, 0], [0, 0, 0], [0.155, 0.215, 0.165]);
+  mesh(CYL, skin, chest, [0, 0.73, 0], [0, 0, 0], [0.045, 0.24, 0.045]);
+  const head = new THREE.Group(); head.position.y = 0.81; chest.add(head); P.head = head;
+  const hc = new THREE.Group(); hc.position.y = 0.2; head.add(hc); P.hc = hc;
+  mesh(SPH, skin, hc, [0, 0, 0], [0, 0, 0], [0.15, 0.235, 0.16]);
   for (const sx of [-1, 1]) mesh(SPH, skin, hc, [sx * 0.153, 0.0, -0.01], [0, 0, 0], [0.026, 0.048, 0.034]);
   mesh(new THREE.CapsuleGeometry(0.013, 0.05, 4, 8), M(o.nose || o.skin), hc, [0, -0.035, 0.165], [0.35, 0, 0]);
   const eyes = [], pupils = [];
   for (const sx of [-1, 1]) {
-    const e = new THREE.Group(); e.position.set(sx * 0.064, 0.035, 0.128); hc.add(e);
-    mesh(SPH, M('#fbfaf3'), e, [0, 0, 0], [0, 0, 0], [0.056, 0.058, 0.04], false);
+    const e = new THREE.Group(); e.position.set(sx * 0.068, 0.06, 0.12); hc.add(e);
+    mesh(SPH, M('#fbfaf3'), e, [0, 0, 0], [0, 0, 0], [0.064, 0.068, 0.045], false);
     const p = new THREE.Group(); e.add(p);
-    mesh(SPH, M('#2b1a10'), p, [0, 0, 0.026], [0, 0, 0], [0.03, 0.033, 0.018], false);
+    mesh(SPH, M('#2b1a10'), p, [0, 0, 0.032], [0, 0, 0], [0.025, 0.028, 0.016], false);
     mesh(SPH, new THREE.MeshBasicMaterial({ color: 0xffffff }), p, [-0.009, 0.012, 0.042], [0, 0, 0], [0.007, 0.007, 0.004], false).material.userData.outlineParameters = { visible: false };
     eyes.push(e); pupils.push(p);
   }
   P.eyes = eyes; P.pupils = pupils;
   const brows = [];
-  for (const sx of [-1, 1]) brows.push(mesh(BOX, M(o.brow || o.hair), hc, [sx * 0.066, 0.115, 0.14], [0, 0, 0], [0.075, 0.014, 0.012], false));
+  for (const sx of [-1, 1]) brows.push(mesh(BOX, M(o.brow || o.hair), hc, [sx * 0.07, 0.15, 0.13], [0, 0, 0], [0.07, 0.013, 0.012], false));
   P.brows = brows;
-  P.mouth = mesh(SPH, M('#3a1812'), hc, [0, -0.118, 0.14], [0, 0, 0], [0.03, 0.012, 0.02], false);
+  P.mouth = mesh(SPH, M('#3a1812'), hc, [0, -0.115, 0.138], [0, 0, 0], [0.03, 0.012, 0.02], false);
   // Haare
   const hm = M(o.hair);
   if (o.hairStyle === 'quiff') {
@@ -372,9 +386,9 @@ function pose(P, st) {
   P.head.rotation.set(headX, headY, headZ);
   const bl = blink ? 0.08 : 1;
   P.eyes.forEach(e => e.scale.set(eyeS, eyeS * bl, eyeS));
-  P.pupils.forEach(p => p.position.set(clamp(lookX, -1, 1) * 0.016, clamp(lookY, -1, 1) * 0.016, 0));
-  P.brows.forEach((b, i) => { b.position.y = 0.115 + brow * 0.025; b.rotation.z = (i ? -1 : 1) * brow * 0.18; });
-  P.mouth.scale.set(0.03 + mouth * 0.006, 0.01 + mouth * 0.034, 0.02);
+  P.pupils.forEach(p => p.position.set(clamp(lookX, -1, 1) * 0.022, clamp(lookY, -1, 1) * 0.022, 0));
+  P.brows.forEach((b, i) => { b.position.y = 0.15 + brow * 0.025; b.rotation.z = (i ? -1 : 1) * brow * 0.18; });
+  P.mouth.scale.set(0.022 + mouth * 0.008, 0.012 + mouth * 0.032, 0.02);
 }
 const blinkAt = (T, off) => ((T + off) % 3.3) < 0.1;
 
@@ -446,7 +460,7 @@ function jet() {
 }
 const JETS = [jet(), jet(), jet()];
 const FORM = [[0, 0, 0], [-16, -1.5, -13], [16, 1.0, -15]];
-const TC = 10.4, VJ = 125;
+const TC = 11.0, VJ = 125;
 function jetState(T, i) {
   const dt = T - TC;
   const climb = Math.max(0, dt - 0.3);
@@ -461,129 +475,150 @@ function updateJets(T) {
   });
 }
 
-// ---------- Dialog / Mundbewegung ----------
-const LINES = [
-  { who: 'T', off: 0.3, w: [[0.151, 0.68], [0.88, 1.04], [1.093, 1.2], [1.28, 1.36], [1.4, 1.6], [1.68, 2.08]] },
-  { who: 'F', off: 2.5, w: [[0.08, 0.4], [0.56, 1.12], [1.28, 1.44], [1.52, 1.76], [1.84, 2.08], [2.133, 2.24], [2.28, 2.32], [2.4, 2.64], [2.68, 3.16]], laugh: [3.28, 3.92] },
-  { who: 'T', off: 7.0, w: [[0.16, 0.32], [0.36, 0.4], [0.48, 0.64], [0.76, 1.44]] },
-  { who: 'T', off: 14.9, w: [[0.16, 0.64], [0.96, 1.04], [1.08, 1.28], [1.36, 1.76], [1.84, 2.88]], loud: 1 },
-  { who: 'F', off: 17.8, w: [[0.144, 0.32], [0.4, 0.56], [0.64, 1.04], [1.12, 1.28], [1.333, 1.44], [1.6, 2.0]], loud: 1 },
+// ---------- Drehbuch ----------
+// Hook (Jets) -> Vorstellung -> Dialog -> Dröhnen -> Jets -> Schock -> Stille -> Pointe
+const ROAR = 8.6, TSTOP = 8.95, FSTOP = 9.25, TURN = 18.95, END = 19.85;
+const SUBS = [ // [start, ende, text, art]  n = Erzähler (weiß), T/F = Dialog (gelb)
+  [0.05, 1.3, 'Dienstag. 14:32 Uhr.', 'n'],
+  [1.4, 3.1, 'Tom. Hat heute nichts vor.', 'n'],
+  [3.2, 4.9, 'Murat. Auch nicht.', 'n'],
+  [5.0, 6.8, 'Bruder, was machen wir heute noch?', 'T'],
+  [6.9, 8.5, 'Keine Ahnung. Bisschen laufen?', 'F'],
+  [9.3, 10.4, 'Hast du das gehört?!', 'T'],
+  [13.25, 14.95, 'BRO! DAS SIND RUSSISCHE KAMPFJETS!', 'T'],
+  [15.05, 16.55, 'WAS ZUM TEUFEL GEHT HIER AB?!', 'F'],
+  [17.55, 18.45, '…lass nach Hause gehen.', 'F'],
+  [18.5, 19.2, 'Ja.', 'T'],
 ];
+window.SUBS = SUBS;
 function mouthOf(who, T) {
-  let m = 0;
-  for (const L of LINES) if (L.who === who) {
-    const t = T - L.off;
-    for (const [a, b] of L.w) if (t >= a - 0.03 && t <= b + 0.02) { const k = (t - a) / Math.max(0.08, b - a); m = Math.max(m, (L.loud ? 0.75 : 0.45) + 0.4 * Math.abs(Math.sin(k * Math.PI * Math.max(1, (b - a) / 0.16)))); }
-    if (L.laugh && t >= L.laugh[0] && t <= L.laugh[1]) m = Math.max(m, 0.55 + 0.35 * Math.abs(Math.sin(t * 20)));
+  for (const [a, b, txt, k] of SUBS) if (k === who && T > a + 0.04 && T < b - 0.12) {
+    const loud = txt === txt.toUpperCase() ? 1 : 0;
+    const u = T - a, gap = Math.sin(u * 2.7) > -0.8 ? 1 : 0.15;
+    return clamp((0.3 + 0.35 * loud) + 0.5 * Math.abs(Math.sin(u * 13.5)) * gap, 0, 1);
   }
-  if (who === 'T' && T > 5.82 && T < 6.38) m = Math.max(m, 0.5 + 0.35 * Math.abs(Math.sin(T * 19)));
-  return clamp(m, 0, 1);
+  return 0;
 }
-const SUBS = [
-  [0.42, 2.5, 'Bruder, was machen wir heute noch?'],
-  [2.56, 5.75, 'Keine Ahnung, lass einfach bisschen durch die Stadt laufen.'],
-  [7.14, 8.7, 'Hast du das gehört?!'],
-  [15.04, 17.75, 'BRO! DAS SIND RUSSISCHE KAMPFJETS!'],
-  [17.92, 19.85, 'WAS ZUM TEUFEL GEHT HIER AB?!'],
-];
 
-// ---------- Bewegung der Jungs ----------
+// ---------- Bewegung ----------
 function walkDist(T, stop, v = 1.25) { const a = stop - 0.45; if (T < a) return v * T; if (T < stop) { const u = T - a; return v * (a + u - u * u / (2 * 0.45)); } return v * (a + 0.225); }
 function speedF(T, stop) { return clamp((stop - T) / 0.45, 0, 1); }
+function walkOn(T, start, v = 1.2) { const u = T - start; if (u <= 0) return 0; if (u < 0.4) return v * u * u / 0.8; return v * (0.2 + (u - 0.4)); }
 const TOMX = 6.45, FRDX = 7.55;
+const wrap = a => Math.atan2(Math.sin(a), Math.cos(a));
 
+function boysState(T) {
+  const out = {};
+  for (const who of ['T', 'F']) {
+    const stop = who === 'T' ? TSTOP : FSTOP;
+    const d1 = walkDist(T, stop), d2 = walkOn(T, TURN + 0.3);
+    out[who] = { z: -d1 + d2, d1, d2, amp: Math.max(speedF(T, stop), clamp((T - TURN - 0.3) / 0.4, 0, 1)) };
+  }
+  return out;
+}
 function animateBoys(T) {
-  const dT = walkDist(T, 6.0), dF = walkDist(T, 6.3);
-  const zT = -dT, zF = -dF;
-  // Kopf/Blick Tom
-  let tHY = 0, tHX = 0, tLX = 0, tLY = 0, tBrow = 0, tEye = 1, tRy = Math.PI, tLean = 0;
-  tHY = -0.62 * (seg(T, 0.2, 0.6) - seg(T, 2.4, 2.9)) - 0.22 * (seg(T, 2.9, 3.3) - seg(T, 5.6, 6.0));
-  tLX = tHY < -0.1 ? 0.6 : 0;
-  if (T > 5.8 && T < 6.4) tHX = -0.12;
-  if (T > 6.0) { tHY = Math.sin((T - 6.0) * 3.2) * 0.35 * (1 - seg(T, 6.6, 7.0)) - 0.55 * (seg(T, 6.9, 7.2) - seg(T, 8.4, 8.8)); tLX = tHY < -0.2 ? 0.7 : 0; tBrow = 0.6; }
-  if (T > 8.4) { const u = seg(T, 8.4, 8.9); tHX = -0.75 * u; tLY = 0.9 * u; tEye = 1 + 0.15 * u; tBrow = 1; tLean = -0.08 * u; }
-  if (T > 9.0) { // folgt den Jets
-    const jp = jetState(T, 0); const dx = jp.x - TOMX, dz = jp.z - zT; const yaw = Math.atan2(dx, dz);
-    tHY = clamp(Math.atan2(Math.sin(yaw - Math.PI), Math.cos(yaw - Math.PI)) * 0.6, -0.9, 0.9);
-    tHX = -0.85; tLY = 1; tEye = 1.2; tBrow = 1;
+  const S = boysState(T), zT = S.T.z, zF = S.F.z;
+  // ---- Tom ----
+  let t = { ry: Math.PI, hY: 0, hX: 0, hZ: 0, lX: 0, lY: 0, eye: 1, brow: 0, lean: 0, arms: 0 };
+  let f = { ry: Math.PI, hY: 0, hX: 0, hZ: 0, lX: 0, lY: 0, eye: 1, brow: 0, lean: 0, arms: 0 };
+  // Vorstellung: trockener Seitenblick in die Kamera
+  if (T > 1.3 && T < 3.1) { t.lX = -0.9 * seg(T, 1.9, 2.2); t.hY = -0.15 * seg(T, 1.9, 2.3); }
+  if (T > 3.1 && T < 4.9) { f.lX = 0.9 * seg(T, 3.6, 3.9); f.hY = 0.15 * seg(T, 3.6, 4.0); }
+  // Dialog im Gehen
+  t.hY += -0.6 * (seg(T, 4.9, 5.25) - seg(T, 6.7, 7.1)); if (T > 4.9 && T < 7.1) t.lX = 0.6;
+  f.hY += 0.5 * (seg(T, 6.8, 7.15) - seg(T, 8.4, 8.8)); if (T > 6.8 && T < 8.8) f.lX = -0.6;
+  // Dröhnen
+  if (T > ROAR) {
+    t.brow = 0.7; t.hY = Math.sin((T - ROAR) * 3.4) * 0.35 * (1 - seg(T, 9.1, 9.3)) - 0.55 * (seg(T, 9.2, 9.4) - seg(T, 10.2, 10.5)); t.lX = t.hY < -0.2 ? 0.7 : 0;
+    const u = seg(T, FSTOP, FSTOP + 0.5); f.hX = -0.8 * u; f.hZ = 0.18 * u; f.lY = u; f.brow = 0.8 * u; f.lean = -0.1 * u;
   }
-  let fHY = 0.5 * (seg(T, 2.4, 2.8) - seg(T, 5.7, 6.1)), fHX = 0, fHZ = 0, fLX = fHY > 0.1 ? -0.6 : 0, fLY = 0, fBrow = 0, fEye = 1, fRy = Math.PI, fArms = 0, fLean = 0;
-  if (T > 5.8 && T < 6.4) fHX = -0.15;
-  if (T > 6.3) { const u = seg(T, 6.3, 6.9); fHX = -0.8 * u; fHZ = 0.18 * u; fLY = u; fBrow = 0.8 * u; fLean = -0.1 * u; }
-  if (T > 9.0) { fEye = 1.2; fBrow = 1; fHZ = 0.05; }
-  // Szene 4: Tom dreht sich zum Freund
-  if (T > 14.7) {
-    const u = seg(T, 14.7, 15.1);
-    tRy = Math.PI - 0.6 * u; tHY = lerp(tHY, -0.45, u); tHX = lerp(tHX, 0.02, u); tLY = lerp(tLY, 0, u); tLX = lerp(tLX, 0.5, u); tEye = 1.25; tBrow = 1.2; tLean = 0;
-    const back = seg(T, 18.85, 19.2); tHX = lerp(tHX, -0.85, back); tLY = lerp(tLY, 1, back); tHY = lerp(tHY, 0, back);
+  if (T > 10.2) { const u = seg(T, 10.2, 10.6); t.hX = -0.8 * u; t.lY = u; t.eye = 1 + 0.2 * u; t.brow = 1; t.lean = -0.08 * u; f.eye = 1.2; f.brow = 1; }
+  if (T > 10.6 && T < 13.3) {
+    const jp = jetState(T, 0); const yaw = Math.atan2(jp.x - TOMX, jp.z - zT);
+    t.hY = clamp(wrap(yaw - Math.PI) * 0.6, -0.9, 0.9); f.hY = clamp(wrap(yaw - Math.PI) * 0.5, -0.9, 0.9); f.hZ = 0.05;
   }
-  if (T > 17.6) {
-    const u = seg(T, 17.6, 17.95);
-    fRy = Math.PI + 0.5 * u; fHX = lerp(fHX, 0.05, u); fHY = lerp(0, 0.35, u); fHZ = 0; fLY = lerp(fLY, 0, u); fLX = -0.5 * u; fArms = seg(T, 17.8, 18.2); fEye = 1.3;
-    const back = seg(T, 18.85, 19.2); fHX = lerp(fHX, -0.85, back); fLY = lerp(fLY, 1, back); fHY = lerp(fHY, 0, back);
+  // Schock: Tom dreht sich zu Murat
+  if (T > 13.0) {
+    const u = seg(T, 13.0, 13.35);
+    t.ry = Math.PI - 0.6 * u; t.hY = lerp(t.hY, -0.45, u); t.hX = lerp(t.hX, 0.02, u); t.lY = lerp(t.lY, 0, u); t.lX = 0.5 * u; t.eye = 1.3; t.brow = 1.2; t.lean = 0;
   }
-  const ampT = speedF(T, 6.0), ampF = speedF(T, 6.3);
-  pose(TOM, { x: TOMX, z: zT, ry: tRy, phase: dT / 1.35 * Math.PI * 2 * 0.5 * 2, amp: ampT, headY: tHY, headX: tHX + (T > 5.8 && T < 6.4 ? Math.sin(T * 18) * 0.04 : 0), lookX: tLX, lookY: tLY, blink: blinkAt(T, 0) && T < 9, mouth: mouthOf('T', T), eyeS: tEye, brow: tBrow, lean: tLean });
-  pose(FRD, { x: FRDX, z: zF, ry: fRy, phase: dF / 1.35 * Math.PI * 2 + 1.2, amp: ampF, headY: fHY, headX: fHX + (T > 5.8 && T < 6.4 ? Math.sin(T * 17) * 0.05 : 0), headZ: fHZ, lookX: fLX, lookY: fLY, blink: blinkAt(T, 1.4) && T < 9, mouth: mouthOf('F', T), eyeS: fEye, brow: fBrow, lean: fLean, armsUp: fArms });
+  if (T > 14.85) {
+    const u = seg(T, 14.85, 15.15);
+    f.ry = Math.PI + 0.5 * u; f.hX = lerp(f.hX, 0.04, u); f.hY = lerp(f.hY, 0.35, u); f.hZ = lerp(f.hZ, 0, u); f.lY = lerp(f.lY, 0, u); f.lX = -0.5 * u; f.eye = 1.3; f.lean = lerp(f.lean, 0, u);
+    f.arms = seg(T, 15.0, 15.35) - seg(T, 16.6, 17.1);
+  }
+  // Stille: beide schauen sich an, Augen zurück auf normal
+  if (T > 16.6) {
+    const u = seg(T, 16.6, 17.2);
+    t.eye = lerp(1.3, 1.0, u); f.eye = lerp(1.3, 1.0, u); t.brow = lerp(1.2, 0, u); f.brow = lerp(1, 0, u);
+    t.lX = 0.5; f.lX = -0.5;
+  }
+  // Abgang: umdrehen und nach Hause laufen
+  if (T > TURN) {
+    const u = seg(T, TURN, TURN + 0.45);
+    t.ry = lerp(Math.PI - 0.6, 0, u); f.ry = lerp(Math.PI + 0.5, Math.PI * 2, u);
+    t.hY *= 1 - u; f.hY *= 1 - u; t.lX *= 1 - u; f.lX *= 1 - u;
+  }
+  const blinkSync = T > 17.0 && T < 17.12;
+  pose(TOM, { x: TOMX, z: zT, ry: t.ry, phase: (S.T.d1 + S.T.d2) / 1.35 * Math.PI * 2, amp: S.T.amp, headY: t.hY, headX: t.hX, headZ: t.hZ, lookX: t.lX, lookY: t.lY,
+    blink: (blinkAt(T, 0) && T < 10) || blinkSync, mouth: mouthOf('T', T), eyeS: t.eye, brow: t.brow, lean: t.lean });
+  pose(FRD, { x: FRDX, z: zF, ry: f.ry, phase: (S.F.d1 + S.F.d2) / 1.35 * Math.PI * 2 + 1.2, amp: S.F.amp, headY: f.hY, headX: f.hX, headZ: f.hZ, lookX: f.lX, lookY: f.lY,
+    blink: (blinkAt(T, 1.4) && T < 10) || blinkSync, mouth: mouthOf('F', T), eyeS: f.eye, brow: f.brow, lean: f.lean, armsUp: f.arms });
   return { zT, zF };
 }
 function animatePeds(T) {
   for (const p of PEDS) {
-    const stop = p.look - 0.3; const d = walkDist(T, stop, p.v);
-    const up = seg(T, p.look, p.look + 0.6);
-    const z = p.z + p.dir * d;
-    pose(p.P, { x: p.x, z, ry: p.dir > 0 ? 0 : Math.PI, phase: d / 1.3 * Math.PI * 2 + p.ph, amp: speedF(T, stop), headX: -0.75 * up, headY: Math.sin(T * 0.9 + p.ph) * 0.2 * up, lookY: up, eyeS: 1 + 0.15 * up, brow: up, blink: blinkAt(T, p.ph) && up < 0.5, lean: -0.08 * up, point: p.point ? seg(T, p.point, p.point + 0.5) : 0, mouth: up > 0.5 && ((T * 3 + p.ph) % 2 < 0.5) ? 0.7 : 0 });
+    const look = p.look + 1.9, stop = look - 0.3; const d = walkDist(T, stop, p.v);
+    const up = seg(T, look, look + 0.6) * (1 - 0.6 * seg(T, 17.5, 18.5));
+    const z = p.z - 8 * p.dir + p.dir * d;
+    pose(p.P, { x: p.x, z, ry: p.dir > 0 ? 0 : Math.PI, phase: d / 1.3 * Math.PI * 2 + p.ph, amp: speedF(T, stop), headX: -0.75 * up, headY: Math.sin(T * 0.9 + p.ph) * 0.2 * up, lookY: up, eyeS: 1 + 0.15 * up, brow: up, blink: blinkAt(T, p.ph) && up < 0.5, lean: -0.08 * up, point: p.point ? seg(T, p.point + 1.6, p.point + 2.1) : 0, mouth: up > 0.5 && ((T * 3 + p.ph) % 2 < 0.5) && T < 16.6 ? 0.7 : 0 });
   }
-  // fahrende Autos bremsen beim Lärm
-  const d1 = walkDist(T, 6.9, 8.5); movingCar.position.z = -70 + d1;
-  const d2 = walkDist(T, 7.2, 9); movingCar2.position.z = 60 - d2;
+  const d1 = walkDist(T, ROAR + 0.5, 8.5); movingCar.position.z = -82 + d1;
+  const d2 = walkDist(T, ROAR + 0.8, 9); movingCar2.position.z = 80 - d2;
 }
 
 // ---------- Kamera ----------
 const v3 = (x, y, z) => new THREE.Vector3(x, y, z);
-let shakeAmt = 0;
 function shake(T, a) { return v3(Math.sin(T * 37.1) * a + Math.sin(T * 13.7) * a, Math.sin(T * 41.3) * a + Math.cos(T * 11.1) * a, Math.sin(T * 29.3) * a); }
 function handheld(T, a = 0.02) { return v3(Math.sin(T * 1.3) * a, Math.sin(T * 1.7 + 1) * a, Math.sin(T * 1.1 + 2) * a); }
+const jetT = T => T < 1.3 ? 10.55 + T * 0.85 : T;
 function cameraAt(T, b) {
   const midX = (TOMX + FRDX) / 2, zM = (b.zT + b.zF) / 2;
-  let pos, look, fov = 58, focus = v3(midX, 1, zM);
+  let pos, look, fov = 62, focus = v3(midX, 1, zM);
   const loud = clamp(1 - Math.abs(T - TC) / 2.2, 0, 1);
-  if (T < 2.5) {           // A: hinten, leicht seitlich
-    pos = v3(midX - 1.0, 2.0, zM + 4.3).add(handheld(T, 0.03)); look = v3(midX + 0.1, 1.4, zM - 4);
-  } else if (T < 6.6) {    // B: frontal, rückwärts mitfahrend
-    const k = seg(T, 2.5, 6.6);
-    pos = v3(midX - 1.1 + k * 0.3, 1.65, zM - 3.3 + k * 0.6).add(handheld(T, 0.025)); look = v3(midX - 0.05, 1.5, zM);
-    fov = 54;
-  } else if (T < 9.0) {    // C: tief seitlich, Kran nach oben
-    const k = seg(T, 7.0, 9.0);
+  if (T < 1.3) {            // HOOK: Jets donnern über die Dächer
+    pos = v3(3.2, 1.3, -14); const jp = jetState(jetT(T) - 0.05, 0);
+    look = jp; fov = 70; pos.add(shake(T, 0.07));
+  } else if (T < 3.1) {     // Vorstellung Tom
+    const k = seg(T, 1.3, 3.1);
+    pos = v3(TOMX - 0.85, 1.62, b.zT - 2.2 + k * 0.25).add(handheld(T, 0.02)); look = v3(TOMX - 0.05, 1.45, b.zT); fov = 60;
+  } else if (T < 4.9) {     // Vorstellung Murat
+    const k = seg(T, 3.1, 4.9);
+    pos = v3(FRDX + 0.85, 1.62, b.zF - 2.2 + k * 0.25).add(handheld(T, 0.02)); look = v3(FRDX + 0.05, 1.45, b.zF); fov = 60;
+  } else if (T < ROAR) {    // Dialog im Gehen
+    const k = seg(T, 4.9, ROAR);
+    pos = v3(midX - 1.1 + k * 0.3, 1.62, zM - 3.2 + k * 0.5).add(handheld(T, 0.025)); look = v3(midX - 0.05, 1.45, zM); fov = 62;
+  } else if (T < 10.2) {    // tief, Kran nach oben
+    const k = seg(T, 9.0, 10.2);
     pos = v3(5.35 + k * 0.2, 0.75 + k * 1.6, b.zT - 2.7 + k * 0.6); look = v3(midX, lerp(1.55, 38, k), lerp(b.zT + 0.3, b.zT + 26, k));
-    fov = 60; pos.add(shake(T, 0.012 * seg(T, 6.0, 9)));
-  } else if (T < 12.2) {   // D: POV Tom – Schwenk mit den Jets
-    pos = v3(TOMX, 1.82, b.zT);
-    const jp = jetState(T - 0.06, 0);
-    const pre = v3(TOMX - 6, 55, b.zT + 120);
-    look = pre.lerp(jp, seg(T, 9.0, 9.5));
-    fov = 66; pos.add(shake(T, 0.05 * loud));
-  } else if (T < 15.0) {   // E: weit, hinter den Jungs – Jets über den Dächern
-    const k = seg(T, 12.2, 15.0);
-    pos = v3(midX - 0.4, 0.85, b.zT + 5.0 - k * 0.8);
-    const jp = jetState(T, 0);
-    look = v3(midX - 0.5, 1.6, b.zT - 6).lerp(jp, 0.55);
-    fov = 64; pos.add(shake(T, 0.03 * loud));
-  } else if (T < 17.75) {  // F: Nahaufnahme Tom
-    const k = seg(T, 15.0, 17.75);
-    const fd = 1.55 - k * 0.2; pos = v3(TOMX + Math.sin(Math.PI - 0.6) * fd, 1.74, b.zT + Math.cos(Math.PI - 0.6) * fd).add(handheld(T, 0.015)); look = v3(TOMX, 1.66, b.zT);
-    fov = 50;
-  } else if (T < 19.0) {   // G: Nahaufnahme Freund
-    const k = seg(T, 17.75, 19.0);
-    const fd = 1.55 - k * 0.15; pos = v3(FRDX + Math.sin(Math.PI + 0.5) * fd, 1.74, b.zF + Math.cos(Math.PI + 0.5) * fd).add(handheld(T, 0.02)); look = v3(FRDX, 1.68, b.zF);
-    fov = 50;
-  } else {                 // H: Jets verschwinden am Himmel
-    const k = seg(T, 19.0, 19.85);
-    pos = v3(midX - 0.3, 2.55, b.zT + 3.6 - k * 0.6);
-    const jp = jetState(T, 0);
-    look = v3(midX, 1.9, b.zT).lerp(jp, 0.965);
-    fov = 40 - k * 5;
+    fov = 64; pos.add(shake(T, 0.012 * seg(T, ROAR, 10.2)));
+  } else if (T < 11.9) {    // POV Tom
+    pos = v3(TOMX, 1.86, b.zT);
+    const jp = jetState(T - 0.06, 0); const pre = v3(TOMX - 6, 55, b.zT + 120);
+    look = pre.lerp(jp, seg(T, 10.2, 10.6)); fov = 72; pos.add(shake(T, 0.05 * loud));
+  } else if (T < 13.2) {    // weit hinter den Jungs
+    const k = seg(T, 11.9, 13.2);
+    pos = v3(midX - 0.4, 0.85, b.zT + 5.0 - k * 0.8); const jp = jetState(T, 0);
+    look = v3(midX - 0.5, 1.6, b.zT - 6).lerp(jp, 0.55); fov = 68; pos.add(shake(T, 0.03 * loud));
+  } else if (T < 15.0) {    // Nah Tom
+    const k = seg(T, 13.2, 15.0), fd = 1.55 - k * 0.25;
+    pos = v3(TOMX + Math.sin(Math.PI - 0.6) * fd, 1.76, b.zT + Math.cos(Math.PI - 0.6) * fd).add(handheld(T, 0.015)); look = v3(TOMX, 1.7, b.zT); fov = 54;
+  } else if (T < 16.6) {    // Nah Murat
+    const k = seg(T, 15.0, 16.6), fd = 1.55 - k * 0.2;
+    pos = v3(FRDX + Math.sin(Math.PI + 0.5) * fd, 1.76, b.zF + Math.cos(Math.PI + 0.5) * fd).add(handheld(T, 0.02)); look = v3(FRDX, 1.72, b.zF); fov = 54;
+  } else {                  // Stille, Pointe, Abgang – statische Totale
+    const k = seg(T, 16.6, 18.9);
+    const zS = -(walkDist(99, TSTOP) + walkDist(99, FSTOP)) / 2; pos = v3(midX - 0.1, 1.5, zS - 3.6 + k * 0.5); look = v3(midX, 1.3, zS); fov = 62; focus = v3(midX, 1, zS);
   }
   camera.position.copy(pos); camera.fov = fov; camera.updateProjectionMatrix(); camera.lookAt(look);
   sun.target.position.copy(focus); sun.position.copy(focus).add(SUN_OFF);
@@ -592,17 +627,22 @@ function cameraAt(T, b) {
 // ---------- Untertitel ----------
 const subEl = document.getElementById('sub');
 function setSub(T) {
-  let s = ''; for (const [a, b, t] of SUBS) if (T >= a && T < b) s = t;
-  subEl.textContent = s; subEl.style.display = s ? 'block' : 'none';
+  let cur = null; for (const r of SUBS) if (T >= r[0] && T < r[1]) cur = r;
+  if (!cur) { subEl.style.display = 'none'; return; }
+  subEl.style.display = 'block'; subEl.textContent = cur[2];
+  subEl.className = cur[3] === 'n' ? 'nar' : 'dia';
+  const p = 1 + 0.16 * (1 - ease((T - cur[0]) / 0.13));
+  subEl.style.transform = `scale(${p})`;
 }
 
 window.renderAt = (T) => {
-  const black = T >= 19.85;
+  const black = T >= END;
   document.getElementById('black').style.display = black ? 'block' : 'none';
-  const b = animateBoys(T); animatePeds(T); updateJets(T); cameraAt(T, b); setSub(black ? -1 : T);
+  const b = animateBoys(T); animatePeds(T); updateJets(jetT(T)); cameraAt(T, b); setSub(black ? -1 : T);
   sky.position.copy(camera.position);
-  TOM.root.visible = !(T >= 9.0 && T < 12.2);
-  effect.render(scene, camera);
+  TOM.root.visible = !(T >= 10.2 && T < 11.9);
+  renderer.setRenderTarget(rt); effect.render(scene, camera);
+  renderer.setRenderTarget(null); renderer.render(postScene, postCam);
   return true;
 };
 window.ready = true;
