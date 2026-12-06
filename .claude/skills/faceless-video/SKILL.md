@@ -207,6 +207,30 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - Alles ab 32,25 s wurde per Regex auf `F(x)` im Bus-Teil um +7,6 s verschoben. Der Bus kommt jetzt bei 40,6 s an.
     Video: 50,6 s plus Abstimmung, also 56 s.
 
+## ⭐ Format 3 – „Tier-Lektionen“ (06.12., nach Analyse von @kernwerte) → `parabel/`
+- **Analyse @kernwerte** (97 Videos, Median 69k Views, Top 3,2 Mio): flache 2D-Vektor-Cartoons, Tier-Parabel/Experiment,
+  60–86 s, tiefe ruhige Erzählerstimme, 1–3-Wort-Untertitel. **Formel:** Hook „Dieses Tier [tut Unglaubliches]…“ →
+  Experiment in kurzen Sätzen mit Zahlen → Zitat/Wendung → **„Dummer [Tier], denkst du?“** → 2–3 Alltagsbeispiele
+  (Ex, Handy, Job) → Kernsatz → **CTA-Frage „Wer … ? Schreib/Schick es…“** → Schluss greift Hook auf.
+  Beschreibung = CTA-Frage + 1-Satz-Story + 5 # (#psychologie #lebensweisheit …). Flops: Politik, ohne Frage, ohne Story.
+  Schon von ihnen erzählt (nicht nehmen): Frosch, Ratte schwimmt, Wolf/Messer, Affe/Kokosnuss, Krabbeneimer, Hummer,
+  Skorpion, Ameisenkreis, Kuckuck, Zirkus-Elefantin. TikTok-Account-Liste per `yt-dlp --flat-playlist -J` (Zahlen + Untertitel
+  `--write-subs` gehen; Video-Download ist hier gesperrt). Cover über p16-common-sign.tiktokcdn-us.com ladbar.
+- **Unsere Videos (ohne Stimme gerendert, Nutzer will erst schauen):** `parabel/videos/lektion01_floh_ohne_stimme.mp4`
+  („Der Deckel“), `lektion02_elefant_ohne_stimme.mp4` („Das Seil“), `lektion03_kueken_ohne_stimme.mp4` („Die Prägung“,
+  Konrad-Lorenz-Gänse). Signatur: HUD-Pille „LEKTION 0X · TITEL“, Gelb-Highlight des aktiven Worts, Kommentar-Karte.
+- **Stimmen schon erzeugt + bezahlt** (Markus `8aPaMtDocayOBFDFyWHp`, eleven_v4, je ~1050 Credits): `parabel/vo/*.mp3`.
+  Version MIT Stimme: `python3 parabel/tools/audio.py <name> <frames>/anchors.json out.wav --voice` + gleiche Frames.
+- **Neue 2D-Engine (statt Blender – 2200 Bilder in ~80 s!):** `parabel/engine/core.js` (Zeichen-Helfer, `person()`
+  gesichtslos, Untertitel, HUD, `ctaCard`, Kamera, `at(wort, n)` = Zeitanker) + `<video>.js` je Video;
+  `python3 -m http.server 8124` in `parabel/`, dann `node engine/render.js <video> <outdir> 30 [--stills 1.5,6,…]`.
+  Ton: `parabel/tools/audio.py` (Klavier-Am-F-C-G + Pad, Musikstopp bei „denkst du?“, SFX-Synth) + `tools/sfx_<name>.py`.
+  Wort-Timing ohne Whisper (HF gesperrt): `parabel/tools/align.py` = Skript + silencedetect + DP (Pausen an Satzzeichen).
+- Lektionen: `at()` zählt JEDES Vorkommen („nicht“, „das“, „du“ kommen mehrfach vor → Anker immer prüfen!).
+  Untertitel bei y=1600 (über Tisch/Boden), Menschen-Szenen per Kamera-cy +150 nach oben. Wortgruppen max. ~19 Zeichen.
+  Schilder relativ zu bewegter Kamera driften aus dem Bild → links von der Figur platzieren. ElevenLabs-Status liefert hier
+  KEINE Wort-Zeitstempel (nur duration).
+
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
   (Login statt API-Key). Tools: `creative_list_voices`, `creative_generate_speech`, `creative_get_flow_run_status`,
