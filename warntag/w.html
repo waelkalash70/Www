@@ -1,0 +1,47 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;font-family:"DejaVu Sans"}
+#hud{position:absolute;left:34px;top:30px;color:#fff;font:bold 30px "DejaVu Sans";letter-spacing:1px;-webkit-text-stroke:6px #000;paint-order:stroke fill}
+#sub{position:absolute;left:50%;top:1180px;width:940px;text-align:center;font:bold 50px "DejaVu Sans";line-height:1.22;color:#fff;
+ -webkit-text-stroke:9px #000;paint-order:stroke fill;display:none;transform-origin:50% 50%}
+#note{position:absolute;left:44px;right:44px;top:96px;background:rgba(18,18,20,0.96);border:4px solid #e8c23a;border-radius:26px;padding:24px 32px 28px;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#note .head{display:flex;justify-content:space-between;color:#c9ced4;font-size:28px;font-weight:bold;letter-spacing:1px}
+#note .q{display:inline-block;width:40px;height:40px;border-radius:8px;background:#444;color:#fff;text-align:center;line-height:40px;margin-right:14px}
+#note .title{display:inline-block;background:#ffd23f;color:#111;font-size:50px;font-weight:bold;margin-top:14px;padding:2px 22px;border-radius:8px}
+#note .body{color:#fff;font-size:44px;font-weight:bold;line-height:1.22;margin-top:12px}
+#warn{position:absolute;left:44px;right:44px;top:96px;background:#f4f4f2;border-radius:26px;overflow:hidden;display:none;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#warn .h{background:#d32b20;color:#fff;font-size:44px;font-weight:bold;padding:18px 30px;letter-spacing:1px}
+#warn .b{padding:22px 30px 28px;color:#111;font-size:40px;font-weight:bold;line-height:1.25}
+#warn .b span{color:#d32b20}
+#call{position:absolute;left:44px;right:44px;top:96px;background:rgba(20,24,28,0.95);border-radius:30px;padding:24px 30px;display:none;align-items:center;gap:26px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#call .av{width:96px;height:96px;border-radius:50%;background:#4a5a68;color:#fff;font-size:52px;font-weight:bold;text-align:center;line-height:96px}
+#call .nm{color:#fff;font-size:48px;font-weight:bold}
+#call .st{font-size:32px;font-weight:bold;margin-top:4px}
+#call .wave{display:flex;gap:6px;align-items:center;margin-left:auto;height:60px}
+#call .wave i{display:block;width:8px;background:#5fd16f;border-radius:4px}
+#vote{position:absolute;inset:0;display:none;background:rgba(10,12,16,0.55)}
+#vote .t{position:absolute;left:0;right:0;top:300px;text-align:center;color:#fff;font-size:96px;font-weight:bold;line-height:1.1;-webkit-text-stroke:12px #000;paint-order:stroke fill}
+#vote .t b{color:#ffd23f}
+#vote .panel{position:absolute;left:80px;right:80px;top:640px}
+#vote .btn{display:flex;align-items:center;gap:34px;border-radius:30px;padding:36px 40px;color:#fff;font-size:62px;font-weight:bold;line-height:1.12;border:6px solid rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+#vote .a{background:linear-gradient(#2f6fd6,#1d4fa8)} #vote .c{background:linear-gradient(#e0473a,#b02a20)}
+#vote .ic{width:120px;height:120px;border-radius:24px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:84px;flex:none}
+#vote .or{text-align:center;color:#9fd3ff;font-size:58px;font-weight:bold;margin:30px 0;-webkit-text-stroke:8px #000;paint-order:stroke fill}
+#vote .foot{position:absolute;left:0;right:0;bottom:330px;text-align:center;color:#fff;font-size:50px;font-weight:bold;-webkit-text-stroke:9px #000;paint-order:stroke fill}
+#vote .teil{position:absolute;right:90px;bottom:200px;color:#ff3b30;border:6px solid #ff3b30;border-radius:12px;padding:6px 26px;font-size:52px;font-weight:bold;transform:rotate(-8deg);background:rgba(0,0,0,.35)}
+</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>
+</head><body><div id="stage">
+<div id="hud"></div>
+<div id="sub"></div>
+<div id="warn"><div class="h">⚠ NOTFALLWARNUNG · jetzt</div><div class="b">Gesucht wird: <span>ALI HAMDAN, 16 Jahre.</span><br>Hinweise an jede Polizeidienststelle. Nicht ansprechen.</div></div>
+<div id="note"><div class="head"><span><span class="q">?</span>UNBEKANNTE NUMMER</span><span>jetzt</span></div><div class="title">REGEL 1</div><div class="body"></div></div>
+<div id="call"><div class="av">M</div><div><div class="nm">Mama ❤</div><div class="st"></div></div><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div id="vote"><div class="t">WAS MACHST DU,<br><b>ALI?</b></div><div class="panel">
+<div class="btn a"><div class="ic">★</div><div>MIT DEM POLIZISTEN<br>GEHEN</div></div>
+<div class="or">ODER</div>
+<div class="btn c"><div class="ic" style="font-family:'DejaVu Sans';font-size:96px">U</div><div>IN DIE U-BAHN<br>RENNEN</div></div></div>
+<div class="foot">Schreib’s in die Kommentare ⬇</div><div class="teil">TEIL 1</div></div>
+</div>
+<script type="module" src="warntag.js"></script>
+</body></html>
