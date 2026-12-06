@@ -8,11 +8,12 @@ scene.background = new THREE.Color(0x0b1424);
 scene.add(camera);
 
 // ---------- Licht ----------
+const ROOML = [];
 scene.add(new THREE.HemisphereLight(0xe6ecf5, 0x5a5244, 0.75));
 const ceil = new THREE.SpotLight(0xf4f8ff, 20, 14, 1.25, 0.7, 1.4);
 ceil.position.set(0, 2.85, 0.2); ceil.target.position.set(0, 0, 0.2); ceil.castShadow = true; ceil.shadow.mapSize.set(2048, 2048); ceil.shadow.bias = -0.0005; ceil.shadow.normalBias = 0.02;
 scene.add(ceil, ceil.target);
-for (const [x, z] of [[-1.6, -2.6], [1.6, -2.6], [-1.6, 2.4], [1.6, 2.4]]) { const p = new THREE.PointLight(0xf2f6ff, 2.2, 7, 1.6); p.position.set(x, 2.6, z); scene.add(p); }
+for (const [x, z] of [[-1.6, -2.6], [1.6, -2.6], [-1.6, 2.4], [1.6, 2.4]]) { const p = new THREE.PointLight(0xf2f6ff, 2.2, 7, 1.6); p.position.set(x, 2.6, z); scene.add(p); ROOML.push(p); }
 const fridgeL = new THREE.PointLight(0xbfe2ff, 5, 4, 1.5); fridgeL.position.set(2.5, 1.3, 1.0); scene.add(fridgeL);
 const streetL = new THREE.PointLight(0xffb867, 40, 14, 1.4); streetL.position.set(-2.2, 4.3, 6.8); scene.add(streetL);
 
@@ -67,6 +68,22 @@ addBox('#4b4f55', 14, 0.12, 3, 0, 0.06, RZ1 + 1.6);
 addBox('#2f3338', 14, 0.04, 7, 0, 0.0, RZ1 + 6.6);
 for (let x = -6; x < 7; x += 3) addBox('#c9c4b0', 1.4, 0.02, 0.12, x, 0.03, RZ1 + 6.6);
 addBox('#4b4f55', 14, 0.12, 3, 0, 0.06, RZ1 + 11.5);
+
+// Regen
+const RAIN_N = 900, rainPos = new Float32Array(RAIN_N * 6), rainSeed = [];
+for (let i = 0; i < RAIN_N; i++) { const r = k => { const v = Math.sin((i + 1) * k) * 43758.5453; return v - Math.floor(v); }; rainSeed.push([-7 + 14 * r(12.9), RZ1 + 0.35 + 12 * r(78.2), r(39.4), 0.8 + 0.4 * r(5.7)]); }
+const rainGeo = new THREE.BufferGeometry(); rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
+const rainMat = new THREE.LineBasicMaterial({ color: 0x9fb4cc, transparent: true, opacity: 0.55 }); rainMat.userData.outlineParameters = { visible: false };
+const rainL = new THREE.LineSegments(rainGeo, rainMat); rainL.frustumCulled = false; scene.add(rainL);
+function updateRain(T) {
+  for (let i = 0; i < RAIN_N; i++) {
+    const [x, z, o, sp] = rainSeed[i]; const H = 7.5, y = H - ((T * 9 * sp + o * H) % H);
+    rainPos.set([x, y, z, x + 0.02, y - 0.38, z], i * 6);
+  }
+  rainGeo.attributes.position.needsUpdate = true;
+}
+// Pfützen-Glanz
+mesh(new THREE.PlaneGeometry(2.4, 1.2), basic('#6a5a48'), scene, [-1.9, 0.125, RZ1 + 1.6], [-Math.PI / 2, 0, 0], [1, 1, 1], false);
 // Häuser gegenüber
 for (const [x, w, h, c] of [[-4.5, 5, 9, '#3d3a44'], [0.6, 5, 11, '#463c37'], [5.6, 5, 8, '#383f48']]) {
   addBox(c, w - 0.1, h, 2, x, h / 2, RZ1 + 14);
@@ -220,42 +237,41 @@ function drawScreen(time, note) {
 }
 
 // ---------- Drehbuch ----------
-const SUBS = [ // [start, ende, text, sprecher]  A=Ali (du), M=Mohamed, W=Kundin, X=Mann
-  [2.2, 4.2, 'Ali… wer schreibt dir um diese Uhrzeit?', 'M'],
-  [4.5, 6.3, 'Keine Ahnung. Unbekannte Nummer.', 'A'],
-  [6.5, 8.5, 'Bestimmt nur Spam. Chill.', 'M'],
-  [11.6, 12.9, 'Nur das hier, bitte.', 'W'],
-  [13.0, 14.2, '2,49.', 'A'],
-  [15.0, 16.6, 'Siehst du? Ganz normaler Abend.', 'M'],
-  [17.2, 19.0, '…Ali. Guck mal raus.', 'M'],
-  [19.1, 21.4, 'Der steht da schon seit zehn Minuten.', 'M'],
-  [26.8, 28.4, 'Was machst du da?!', 'M'],
-  [28.8, 30.6, 'Er kommt rein…', 'M'],
-  [34.2, 36.0, 'Streichhölzer. Bitte.', 'X'],
-  [36.3, 37.8, 'Haben wir nicht.', 'A'],
-  [38.0, 40.5, 'Sie liegen direkt hinter dir.', 'X'],
-  [46.9, 48.8, 'Danke… Ali.', 'X'],
-  [49.0, 50.7, 'WOHER KENNT DER DEINEN NAMEN?!', 'M'],
-  [51.0, 52.7, 'Warte… mir schreibt die gleiche Nummer.', 'M'],
-  [52.9, 55.4, '„Lass Ali NICHT ins Lager gehen.“', 'M'],
-];
+const SUBS = [[2.2, 5.33, "Ali… wer schreibt dir um diese Uhrzeit?", "M"],
+  [5.38, 8.13, "Keine Ahnung. Unbekannte Nummer.", "A"],
+  [8.18, 10.72, "Bestimmt nur Spam. Chill.", "M"],
+  [11.64, 13.61, "Nur das hier, bitte.", "W"],
+  [13.66, 15.34, "2,49.", "A"],
+  [15.39, 17.78, "Siehst du? Ganz normaler Abend.", "M"],
+  [17.83, 19.88, "…Ali. Guck mal raus.", "M"],
+  [19.93, 22.63, "Der steht da schon seit zehn Minuten.", "M"],
+  [26.84, 28.73, "Was machst du da?!", "M"],
+  [28.78, 30.36, "Er kommt rein…", "M"],
+  [34.24, 36.94, "Streichhölzer. Bitte.", "X"],
+  [37.25, 38.86, "Haben wir nicht.", "A"],
+  [38.91, 41.61, "Sie liegen direkt hinter dir.", "X"],
+  [45.83, 47.84, "Danke… Ali.", "X"],
+  [49.06, 51.14, "WOHER KENNT DER DEINEN NAMEN?!", "M"],
+  [51.19, 54.06, "Warte… mir schreibt die gleiche Nummer.", "M"],
+  [54.11, 57.21, "„Lass Ali NICHT ins Lager gehen.“", "M"]];
+const WORDS = [["M", 2.2, 2.92], ["M", 3.16, 3.32], ["M", 3.4, 3.72], ["M", 3.76, 3.8], ["M", 3.92, 4.04], ["M", 4.147, 4.36], ["M", 4.44, 5.04], ["M", 8.18, 8.58], ["M", 8.62, 8.74], ["M", 8.82, 9.54], ["M", 9.7, 10.3], ["W", 11.64, 11.8], ["W", 11.88, 12.12], ["W", 12.16, 12.56], ["W", 12.68, 13.28], ["M", 15.39, 15.67], ["M", 15.71, 16.07], ["M", 16.27, 16.51], ["M", 16.59, 16.99], ["M", 17.15, 17.63], ["M", 17.83, 18.59], ["M", 18.87, 19.03], ["M", 19.11, 19.19], ["M", 19.27, 19.83], ["M", 19.93, 20.09], ["M", 20.17, 20.41], ["M", 20.49, 20.57], ["M", 20.61, 20.73], ["M", 20.81, 21.05], ["M", 21.09, 21.25], ["M", 21.29, 21.89], ["M", 26.84, 27.08], ["M", 27.24, 27.56], ["M", 27.64, 27.72], ["M", 27.8, 28.4], ["M", 28.78, 28.94], ["M", 29.02, 29.26], ["M", 29.34, 29.94], ["X", 34.24, 35.68], ["X", 36.0, 36.6], ["X", 38.91, 39.07], ["X", 39.15, 39.55], ["X", 39.63, 40.19], ["X", 40.27, 40.67], ["X", 40.87, 41.31], ["X", 45.83, 46.54], ["X", 46.9, 47.5], ["M", 49.06, 49.38], ["M", 49.46, 49.62], ["M", 49.7, 49.78], ["M", 49.82, 50.1], ["M", 50.14, 50.74], ["M", 51.19, 51.91], ["M", 52.23, 52.39], ["M", 52.43, 52.63], ["M", 52.71, 52.79], ["M", 52.87, 53.11], ["M", 53.19, 53.79], ["M", 54.11, 54.43], ["M", 54.59, 54.91], ["M", 55.07, 55.47], ["M", 55.59, 55.71], ["M", 55.79, 56.11], ["M", 56.19, 56.79]];
 const NOTES = [ // [start, ende, uhrzeit, titel, text]
   [0.15, 4.4, '23:41', 'REGEL 1', 'Verkauf dem Mann mit der grauen Mütze NICHTS.'],
-  [21.8, 26.4, '23:44', 'REGEL 2', 'Schau ihm NICHT in die Augen. Tu so, als würdest du aufräumen.'],
-  [41.8, 46.5, '23:47', 'REGEL 3', 'Er weiß, wie du heißt. Wenn er „Ali“ sagt – geh ins LAGER. Sofort.'],
+  [22.4, 26.6, '23:44', 'REGEL 2', 'Schau ihm NICHT in die Augen. Tu so, als würdest du aufräumen.'],
+  [42.4, 45.75, '23:47', 'REGEL 3', 'Er weiß, wie du heißt. Wenn er „Ali“ sagt – geh ins LAGER. Sofort.'],
 ];
 window.SUBS = SUBS; window.NOTES = NOTES;
-const VOTE = 55.6, END = 60;
-function clockAt(T) { return T < 21.8 ? '23:41' : T < 41.8 ? '23:44' : '23:47'; }
+const VOTE = 57.3, END = 61;
+function clockAt(T) { return T < 22.4 ? '23:41' : T < 42.4 ? '23:44' : '23:47'; }
 function lastNote(T) { let n = null; for (const r of NOTES) if (T >= r[0]) n = { title: r[3], text: r[4] }; return n; }
 function mouthOf(who, T) {
-  for (const [a, b, txt, k] of SUBS) if (k === who && T > a + 0.04 && T < b - 0.12) {
-    const loud = /[A-ZÄÖÜ]{4,}/.test(txt) && txt === txt.toUpperCase() ? 1 : 0, u = T - a;
-    return clamp((0.25 + 0.4 * loud) + 0.5 * Math.abs(Math.sin(u * 13.5)) * (Math.sin(u * 2.7) > -0.8 ? 1 : 0.15), 0, 1);
+  for (const [k, a, b] of WORDS) if (k === who && T > a && T < b) {
+    const u = T - a, d = b - a, env = Math.min(1, u / 0.05, (b - T) / 0.06);
+    const loud = who === 'M' && T > 49 && T < 51.2 ? 0.35 : 0;
+    return clamp(env * (0.35 + loud + 0.45 * Math.abs(Math.sin(u * Math.PI * Math.max(1, Math.round(d / 0.16)) / d))), 0, 1);
   }
   return 0;
 }
-
 // ---------- Figuren-Animation ----------
 const ALI = new THREE.Vector3(-0.35, 1.66, -3.2);
 function lookAtYaw(P, from, target) { return Math.atan2(target.x - from.x, target.z - from.z); }
@@ -277,12 +293,12 @@ function animateChars(T) {
   // Mohamed sitzt auf den Kisten
   const mY = lookAtYaw(MOH, { x: 1.75, z: -1.25 }, ALI);
   let mHY = 0, mHX = 0, mLX = 0, mLY = 0, mEye = 1, mBrow = 0;
-  if (T > 16.8 && T < 21.6) { mHY = -1.15 * seg(T, 16.8, 17.3); mLX = -0.8; }                // schaut zum Fenster
+  if (T > 17.7 && T < 22.4) { mHY = -1.15 * seg(T, 17.7, 18.2); mLX = -0.8; }                // schaut zum Fenster
   if (T > 28.6 && T < 34) { mHY = 1.0 * seg(T, 28.6, 29.0); mLX = 0.8; mEye = 1.15; }
   if (T > 33 && T < 49) { mHY = 0.65; mLX = 0.6; mEye = 1.15; mBrow = 0.5; }                   // beobachtet den Mann
   if (T > 49) { mEye = 1.3; mBrow = 1.1; mHY = 0; }
   if (T > 50.8) { mHX = 0.45 * seg(T, 50.8, 51.1); mLY = -0.9; }                                // liest Handy
-  if (T > 52.9) { mHX = lerp(mHX, 0, seg(T, 52.9, 53.3)); mLY = 0; }
+  if (T > 56.4) { mHX = lerp(mHX, 0, seg(T, 56.4, 56.8)); mLY = 0; }
   pose(MOH, { x: 1.75, y: 0, z: -1.25, ry: mY, headY: mHY, headX: mHX, lookX: mLX, lookY: mLY, eyeS: mEye, brow: mBrow, blink: blinkAt(T, 0.7), mouth: mouthOf('M', T) });
   // Sitz-Pose
   MOH.hips.position.y = 0.72; MOH.chest.rotation.x = 0.12;
@@ -300,7 +316,7 @@ function animateChars(T) {
   // Mann mit grauer Mütze
   const xp = [[0, -1.0, 6.0], [28.7, -1.0, 6.0], [29.6, 1.1, 4.7], [33.2, -0.3, -1.45], [99, -0.3, -1.45]];
   MAN.root.visible = true;
-  const lean = seg(T, 46.6, 47.2) * (1 - seg(T, 54.5, 55.5));
+  const lean = seg(T, 46.6, 47.2) * (1 - seg(T, 56.2, 57.2));
   const mp = walker(MAN, xp, T, Math.PI, { mouth: mouthOf('X', T), blink: false, lean: lean * 0.22, headX: -0.05 - 0.1 * lean, lookX: 0, lookY: -0.1 });
   MAN.arms.forEach((A, i) => { A.sh.rotation.x = mp.moving ? A.sh.rotation.x * 0.3 : 0.05; A.sh.rotation.z = (i ? 1 : -1) * 0.05; A.el.rotation.x = -0.2; });
   if (!mp.moving && T > 33.2) MAN.root.position.x = -0.3 + Math.sin(T * 0.7) * 0.01;
@@ -320,10 +336,10 @@ const PHONE = [0.02, -0.5], MOHD = dirTo(1.75, 1.35, -1.25), DOOR = dirTo(1.1, 1
 const DOWN = [-0.25, -0.62], MANB = dirTo(-0.3, 1.25, -1.45), MANF = dirTo(-0.3, 1.86, -1.2), BEHIND = [Math.PI - 0.15, -0.12], MATCH = [Math.PI + 0.3, -0.18];
 const KEYS = [ // [t, [yaw,pitch], fov]
   [0, PHONE, 68], [4.2, PHONE, 68], [4.7, MOHD, 66], [8.6, MOHD, 66], [9.1, DOOR, 66], [10.6, DOOR, 66], [11.4, CUST, 64], [14.3, CUST, 64],
-  [15.2, MOHD, 66], [16.7, MOHD, 66], [17.5, WIN, 60], [19.2, WIN, 60], [19.9, WIN, 24], [21.5, WIN, 24], [22.0, PHONE, 68], [26.2, PHONE, 68],
-  [26.7, DOWN, 66], [28.5, DOWN, 66], [28.9, [0.12, -0.4], 68], [30.6, [0.02, -0.34], 68], [33.6, MANB, 64], [40.6, MANB, 64],
-  [41.0, MATCH, 64], [41.5, MATCH, 64], [41.9, PHONE, 68], [46.4, PHONE, 68], [46.9, MANF, 50], [48.8, MANF, 46], [49.2, MOHD, 58],
-  [50.8, MOHD, 58], [51.2, [MOHD[0], MOHD[1] - 0.12], 50], [55.5, [MOHD[0], MOHD[1] - 0.1], 48], [56.2, MANF, 56], [60, MANF, 52],
+  [15.2, MOHD, 66], [17.7, MOHD, 66], [18.6, WIN, 60], [19.6, WIN, 60], [20.4, WIN, 24], [21.9, WIN, 24], [22.5, PHONE, 68], [26.2, PHONE, 68],
+  [26.7, DOWN, 66], [28.5, DOWN, 66], [28.9, [0.12, -0.4], 68], [30.6, [0.02, -0.34], 68], [33.6, MANB, 64], [41.2, MANB, 64],
+  [41.6, MATCH, 64], [42.0, MATCH, 64], [42.5, PHONE, 68], [46.4, PHONE, 68], [46.9, MANF, 50], [48.8, MANF, 46], [49.2, MOHD, 58],
+  [50.8, MOHD, 58], [51.2, [MOHD[0], MOHD[1] - 0.12], 50], [56.6, [MOHD[0], MOHD[1] - 0.1], 46], [57.3, MANF, 56], [61, MANF, 52],
 ];
 function camAt(T) {
   let i = 0; while (i < KEYS.length - 2 && T > KEYS[i + 1][0]) i++;
@@ -344,8 +360,8 @@ function cameraAt(T) {
   const up = phoneUp(T), vib = NOTES.some(([a]) => T > a && T < a + 0.45) ? Math.sin(T * 120) * 0.004 : 0;
   hand.position.set(0.03 + vib, lerp(-0.42, -0.105, ease(up)), -0.4);
   hand.rotation.set(lerp(-0.35, 0.0, up), 0.05, -0.06 + vib * 4);
-  hand.visible = up > 0.02 || (T > 30.6 && T < 41);
-  if (T > 30.6 && T < 41 && up < 0.02) { hand.position.set(0.16, -0.36, -0.45); hand.rotation.set(-0.4, -0.2, -0.3); }
+  hand.visible = up > 0.02 || (T > 30.6 && T < 42.2);
+  if (T > 30.6 && T < 42.2 && up < 0.02) { hand.position.set(0.16, -0.36, -0.45); hand.rotation.set(-0.4, -0.2, -0.3); }
   drawScreen(clockAt(T), lastNote(T));
 }
 
@@ -370,7 +386,19 @@ function overlays(T) {
   } else voteEl.style.display = 'none';
 }
 
+function flickerAt(T) {
+  const h = x => { const v = Math.sin(x * 127.1) * 43758.5453; return v - Math.floor(v); };
+  let f = 1;
+  for (const [a, d] of [[28.62, 0.9], [46.88, 1.1], [54.1, 0.5]]) if (T > a && T < a + d) {
+    const k = Math.floor((T - a) * 18); f = Math.min(f, h(k + a) < 0.45 ? 0.12 + 0.2 * h(k * 3.1) : 0.85);
+  }
+  return f;
+}
+const neonBase = neonGlow.intensity, ceilBase = ceil.intensity;
 window.renderAt = (T) => {
+  const fl = flickerAt(T); ceil.intensity = ceilBase * fl; ROOML.forEach(p => p.intensity = 2.2 * (0.3 + 0.7 * fl));
+  neonGlow.intensity = neonBase * (T > 46.88 && T < 47.6 && fl < 0.5 ? 0.2 : 1);
+  updateRain(T);
   animateChars(T); cameraAt(T); overlays(T);
   renderer.setRenderTarget(rt); effect.render(scene, camera);
   renderer.setRenderTarget(null); renderer.render(postScene, postCam);

@@ -1,5 +1,5 @@
 import numpy as np, wave
-SR = 48000; DUR = 60.0; N = int(SR * DUR)
+SR = 48000; DUR = 61.0; N = int(SR * DUR)
 rng = np.random.default_rng(5)
 t = np.arange(N) / SR
 
@@ -53,7 +53,7 @@ def whoosh(dur=0.7, up=True):
     n = int(dur * SR); tt = np.arange(n) / SR; x = rng.standard_normal(n)
     e = np.sin(np.pi * tt / dur) ** 2
     return bp(x, 400, 4000) * e
-for st in [0.15, 21.8, 41.8]:
+for st in [0.15, 22.4, 42.4]:
     put(vibrate(), st, 0.35, 0.1); put(stinger(), st, 0.55); put(whoosh(0.5), st - 0.35, 0.15)
 put(vibrate(), 50.8, 0.18, 0.6)
 
@@ -77,13 +77,13 @@ for st in np.arange(28.8, 33.2, 0.68): put(step(True), st, 0.16 * (0.5 + 0.5 * (
 
 # ---------- Kleinkram ----------
 put(lp(rng.standard_normal(int(0.08 * SR)), 1500) * env(int(0.08 * SR), 0.001, 0.02), 11.45, 0.25, 0.1)   # Dose auf Theke
-put(np.concatenate([tone(1050, 0.12, 0.2), np.zeros(int(0.06 * SR)), tone(1050, 0.12, 0.2)]), 13.65, 0.08, 0.05)  # Kartenterminal
+put(np.concatenate([tone(1050, 0.12, 0.2), np.zeros(int(0.06 * SR)), tone(1050, 0.12, 0.2)]), 14.95, 0.07, 0.05)  # Kartenterminal
 for st in [5.2, 6.6, 8.0]:  # Chips
     n = int(0.35 * SR); x = bp(rng.standard_normal(n), 1500, 9000) * (rng.random(n) < 0.08) * np.exp(-np.arange(n) / (0.12 * SR))
     put(x, st, 0.25, 0.5)
 for st in [26.9, 27.4, 27.9, 28.3]: put(bp(rng.standard_normal(int(0.04 * SR)), 800, 5000) * env(int(0.04 * SR), 0.001, 0.01), st, 0.12)
-put(whoosh(0.6), 40.45, 0.2); put(whoosh(0.5), 41.35, 0.15)
-put(whoosh(1.0), 18.9, 0.12)
+put(whoosh(0.6), 41.25, 0.2); put(whoosh(0.5), 42.15, 0.15)
+put(whoosh(1.0), 19.9, 0.12)
 
 # ---------- Musik ----------
 mus = np.zeros(N)
@@ -110,21 +110,47 @@ mus[int(33.5 * SR):int(33.5 * SR) + n] += lp(trem, 3000) * 0.06
 # „Ali“ – Schlag und kurze Stille
 put(stinger(), 46.9, 1.0); put(whoosh(1.2), 45.8, 0.2)
 # Schluss: intensiv
-n = int(6.6 * SR); pulse = np.zeros(n)
-for st in np.arange(0, 6.6, 60 / 140 / 2):
+n = int(8.3 * SR); pulse = np.zeros(n)
+for st in np.arange(0, 8.3, 60 / 140 / 2):
     k = int(st * SR); m = int(0.12 * SR); seg = saw(110 if int(st * 4.66) % 4 else 116.5, m) * env(m, 0.003, 0.05)
     pulse[k:k + m] += seg[:max(0, min(m, n - k))]
 mus[int(49.0 * SR):int(49.0 * SR) + n] += lp(pulse, 1600) * 0.28
-put(stinger(), 52.9, 0.8)
+put(stinger(), 54.1, 0.8)
 # Abstimmung: Tick-Tack
-put(stinger(), 55.6, 0.9)
-for k, st in enumerate(np.arange(56.0, 60.0, 0.5)):
+put(stinger(), 57.3, 0.9)
+for k, st in enumerate(np.arange(57.7, 61.0, 0.5)):
     put(tone(2400 if k % 2 else 1800, 0.05, 0.012), st, 0.12)
-mus[int(55.6 * SR):] += lp(saw(55, N - int(55.6 * SR)), 300) * 0.15
+mus[int(57.3 * SR):] += lp(saw(55, N - int(57.3 * SR)), 300) * 0.15
 L += mus; Rr += mus
+# ---------- Regen ----------
+rain = bp(rng.standard_normal(N), 900, 7000) * 0.5 + bp(rng.standard_normal(N), 150, 900) * 0.6
+drops = bp(rng.standard_normal(N) * (rng.random(N) < 0.002), 2000, 8000) * 3
+def bmp(a, b, c): return ramp(a, b) * (1 - ramp(c, c + 0.6))
+doorOpen = np.maximum.reduce([bmp(8.7, 9.4, 10.0), bmp(15.4, 16.0, 16.7), bmp(28.6, 29.3, 30.0)])
+rg = (0.35 + 0.65 * doorOpen) * roomGain
+put((rain + drops) * rg, 0, 0.05, -0.25); put((rain[::-1] + drops) * rg, 0, 0.04, 0.25)
+# ---------- Stimmen (ElevenLabs) ----------
+import json, wave as _w
+ST = json.load(open('vo_timing.json'))['starts']
+SPK = 'MAMWAMMMMMXAXXMMM'
+V = np.zeros(N); VL = np.zeros(N); VR = np.zeros(N)
+def rd(p):
+    with _w.open(p) as f: return np.frombuffer(f.readframes(f.getnframes()), np.int16) / 32768.0
+ir = rng.standard_normal(int(0.35 * SR)) * np.exp(-np.arange(int(0.35 * SR)) / (0.07 * SR)); ir[0] = 0
+for i, (st, k) in enumerate(zip(ST, SPK)):
+    x = rd('vo/%02d.wav' % (i + 1)); x = x / (np.sqrt(np.mean(x[np.abs(x) > 0.02] ** 2)) + 1e-9) * 0.16
+    g = {'A': 1.1, 'M': 1.0, 'W': 0.9, 'X': 0.95}[k] * (1.25 if i == 14 else 1.0) * (0.85 if i == 9 else 1.0)
+    pan = {'A': 0.0, 'M': 0.25, 'W': -0.05, 'X': -0.05}[k]
+    wet = fftconv(x, ir) * (0.05 if k == 'A' else 0.09)
+    y = (x + wet) * g; a = int(st * SR); b = min(N, a + len(y))
+    VL[a:b] += y[:b - a] * np.sqrt((1 - pan) / 2) * 1.41; VR[a:b] += y[:b - a] * np.sqrt((1 + pan) / 2) * 1.41
+venv = lp(np.abs(VL + VR), 6); venv = np.clip(venv / (np.percentile(venv[venv > 1e-4], 60) + 1e-9), 0, 1)
+duck = 1 - 0.5 * venv
+mx0 = max(np.abs(L).max(), np.abs(Rr).max()); L = L / mx0 * 0.85 * duck; Rr = Rr / mx0 * 0.85 * duck
+L += VL; Rr += VR
 
-tail = 1 - ramp(59.85, 60.0); L *= tail; Rr *= tail
-mx = max(np.abs(L).max(), np.abs(Rr).max()); L = np.tanh(L / mx * 1.4) * 0.9; Rr = np.tanh(Rr / mx * 1.4) * 0.9
+tail = 1 - ramp(60.85, 61.0); L *= tail; Rr *= tail
+mx = max(np.abs(L).max(), np.abs(Rr).max()); L = np.tanh(L / mx * 1.6) * 0.92; Rr = np.tanh(Rr / mx * 1.6) * 0.92
 with wave.open('ksound.wav', 'wb') as w:
     w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.stack([L, Rr], 1) * 32767).astype(np.int16).tobytes())
 print('ok')

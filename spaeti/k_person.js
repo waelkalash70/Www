@@ -3,7 +3,7 @@ function person(o) {
   const P = {};
   const root = new THREE.Group(); scene.add(root); P.root = root;
   const hips = new THREE.Group(); hips.position.y = 0.88; root.add(hips); P.hips = hips;
-  const pants = M(o.pants), top = M(o.top), skin = M(o.skin), shoe = M(o.shoe || '#f4f4f2');
+  const pants = M(o.pants), top = M(o.top), skin = M(o.skin), lidM = (() => { const m = M(o.skin).clone(); m.userData.outlineParameters = { visible: false }; return m; })(), shoe = M(o.shoe || '#f4f4f2');
   mesh(caps(0.16, 0.1), pants, hips, [0, 0, 0], [0, 0, Math.PI / 2], [1, 1.05, 0.85]);
   const legs = [];
   for (const sx of [-1, 1]) {
@@ -53,7 +53,7 @@ function person(o) {
     const p = new THREE.Group(); e.add(p);
     mesh(SPH, M('#2b1a10'), p, [0, 0, 0.032], [0, 0, 0], [0.025, 0.028, 0.016], false);
     mesh(SPH, new THREE.MeshBasicMaterial({ color: 0xffffff }), p, [-0.009, 0.012, 0.042], [0, 0, 0], [0.007, 0.007, 0.004], false).material.userData.outlineParameters = { visible: false };
-    if (o.lids) mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), skin, e, [0, 0, 0.004], [0.62, 0, 0], [0.069, 0.073, 0.05], false);
+    if (o.lids) mesh(new THREE.SphereGeometry(1, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), lidM, e, [0, 0, 0.004], [0.62, 0, 0], [0.069, 0.073, 0.05], false);
     eyes.push(e); pupils.push(p);
   }
   P.eyes = eyes; P.pupils = pupils;
