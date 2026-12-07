@@ -1,0 +1,13 @@
+# TikTok-Beschreibungen – Tier-Lektionen
+
+## Lektion 01 – Der Deckel (Floh)
+Wer hat dir deinen Deckel aufgesetzt? 👇 Ein Floh könnte 100-mal höher springen als er groß ist – aber nach drei Tagen unter einem Deckel springt er nie wieder höher, selbst wenn das Glas offen ist.
+#psychologie #lebensweisheit #mindset #selbstbewusstsein #fürdich
+
+## Lektion 02 – Das Seil (Elefant)
+Welches Seil hält dich noch fest? 👇 Ein 5-Tonnen-Elefant könnte jeden Pflock aus der Erde reißen – doch ein dünnes Seil aus seiner Kindheit hält ihn bis heute fest.
+#psychologie #lebensweisheit #glaubenssätze #persönlichkeitsentwicklung #fürdich
+
+## Lektion 03 – Die Prägung (Küken)
+Wem läufst du hinterher, nur weil er zuerst da war? 👇 Ein Gänseküken hielt einen Forscher für seine Mutter – und lief ihm sogar dann noch hinterher, als eine echte Gans kam.
+#psychologie #beziehung #kindheit #selbstliebe #fürdich

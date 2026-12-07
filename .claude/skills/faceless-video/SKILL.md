@@ -248,6 +248,7 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   - Lektionen 3D: Glas transparent nur FrontSide + opacity ≤0.08 (sonst milchig); Hochformat → Kamera weit weg (Breite nur
     ~56 % der Höhe!), Pflock+Bein brauchen ~6–7 Einheiten Abstand; Augen müssen AUF der Kopfkugel sitzen (Richtungsvektor ×
     Radius), sonst unsichtbar; POV-Kamera: Figur ausblenden; Weißblitz nach Schnitt sieht im Standbild wie Nebel aus.
+  - TikTok-Beschreibungen (CTA-Frage + 1-Satz-Story + 5 #, immer #fürdich als letzter): `parabel/beschreibungen.md`.
   - Anker-Falle Elefant: „mit genau so einem Seil“ → `at('Mit',1)` traf falsches Wort → jetzt `at('zwölf')`/`at('sechzehn')`.
 
 ## Stimmen / ElevenLabs
