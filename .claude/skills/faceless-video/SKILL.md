@@ -221,6 +221,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Konrad-Lorenz-Gänse). Signatur: HUD-Pille „LEKTION 0X · TITEL“, Gelb-Highlight des aktiven Worts, Kommentar-Karte.
 - **Stimmen schon erzeugt + bezahlt** (Markus `8aPaMtDocayOBFDFyWHp`, eleven_v4, je ~1050 Credits): `parabel/vo/*.mp3`.
   Version MIT Stimme: `python3 parabel/tools/audio.py <name> <frames>/anchors.json out.wav --voice` + gleiche Frames.
+  **07.12. FERTIG mit Stimme:** `parabel/videos/lektion0X_<tier>_mit_stimme.mp4`. Mix-Regel: Musik 0.075, SFX ×0.4 unter
+  Stimme (sonst geht sie unter, erst nur +2 dB), danach `loudnorm=I=-14:TP=-1.5` → ~−15 LUFS, Stimme +8…11 dB über Rest.
 - **Neue 2D-Engine (statt Blender – 2200 Bilder in ~80 s!):** `parabel/engine/core.js` (Zeichen-Helfer, `person()`
   gesichtslos, Untertitel, HUD, `ctaCard`, Kamera, `at(wort, n)` = Zeitanker) + `<video>.js` je Video;
   `python3 -m http.server 8124` in `parabel/`, dann `node engine/render.js <video> <outdir> 30 [--stills 1.5,6,…]`.

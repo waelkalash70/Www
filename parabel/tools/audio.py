@@ -106,9 +106,9 @@ else:
     drops = getattr(ev, 'DROPS', lambda A: drops)(A)
 
 mus = music(drops, swell)
-vol_m = 0.55 if not VOICE else 0.22
+vol_m = 0.55 if not VOICE else 0.075
 L += mus * vol_m; R += mus * vol_m
-for x, t0, g, pan in sfx: add(x, t0, g, pan)
+for x, t0, g, pan in sfx: add(x, t0, g * (0.4 if VOICE else 1.0), pan)
 if VOICE:
     v = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'/home/user/Www/parabel/vo/{name}.mp3', '-f', 's16le', '-ac', '1', '-ar', str(SR), '-'], capture_output=True).stdout
     v = np.frombuffer(v, np.int16) / 32768.0; add(v * 1.6, 0.0, 1.0, 0)
