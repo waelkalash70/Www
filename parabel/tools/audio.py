@@ -52,29 +52,72 @@ def scratch():
     n = int(0.55 * SR); t = np.arange(n) / SR; f = 900 * np.exp(-t / 0.15) + 60
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * 0.4 * env(n, 0.002, 0.3) + rng.standard_normal(n) * env(n, 0.002, 0.08) * 0.2
 
-# ---------- Musik ----------
-def music(drops, swell_at):
-    bpm = 72; beat = 60 / bpm
-    prog = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]  # Am F C G
-    M = np.zeros(N); P = np.zeros(N)
-    bar = 4 * beat; nb = int(END / bar) + 2
+# ---------- Musik: spannend/mysteriös (dunkle Synths, pulsierender Bass) ----------
+def saw(f, n, harm=10, phase=0.0):
+    t = np.arange(n) / SR; x = np.zeros(n)
+    for k in range(1, harm + 1):
+        if f * k > 9000: break
+        x += np.sin(2 * np.pi * f * k * t + phase * k) / k
+    return x * 0.55
+def music(drops, swell_at, e1=None, build_at=None):
+    bpm = 100; beat = 60 / bpm; e8 = beat / 2; bar = 4 * beat
+    prog = [50, 46, 43, 45]  # D  Bb  G  A  (Grundtöne, Moll-Feeling: Dm Bb Gm A)
+    chords = {50: [50, 53, 57], 46: [46, 50, 53], 43: [43, 46, 50], 45: [45, 49, 52]}
+    BASS = np.zeros(N); PAD = np.zeros(N); ARP = np.zeros(N); DR = np.zeros(N)
+    nb = int(END / bar) + 2
     for b in range(nb):
-        ch = prog[b % 4]; t0 = b * bar
-        x = pad(mid(ch[0] - 12), bar + 1.2); i = int(t0 * SR); j = min(N, i + len(x));
-        if i < N: P[i:j] += x[:j - i]
-        x = note(mid(ch[0] - 24), bar, 1.6); j = min(N, i + len(x))
-        if i < N: M[i:j] += x[:j - i] * 0.55
-        arp = [ch[0], ch[1], ch[2], ch[1] + 12, ch[2], ch[1], ch[0] + 12, ch[2]]
-        for k, m in enumerate(arp):
-            ts = t0 + k * beat / 2; x = note(mid(m), 1.6, 0.7, 0.8); i2 = int(ts * SR); j2 = min(N, i2 + len(x))
-            if i2 < N: M[i2:j2] += x[:j2 - i2] * (0.38 if k % 2 else 0.5)
-    g = np.ones(N)
+        root = prog[b % 4]; t0 = b * bar
+        # Pad: verstimmte Sägezähne, weich
+        n = int((bar + 0.6) * SR); i = int(t0 * SR)
+        if i >= N: break
+        x = sum(saw(mid(m) * d, n, 6) for m in chords[root] for d in (0.997, 1.003)) / 6
+        tt_ = np.arange(n) / SR; e = np.minimum(1, tt_ / 0.6) * np.minimum(1, np.maximum(0, (bar + 0.6 - tt_) / 0.6))
+        j = min(N, i + n); PAD[i:j] += (x * e)[:j - i]
+        # Bass: pulsierende Achtel (Sidechain-Gefühl)
+        for k in range(8):
+            ts = t0 + k * e8; i2 = int(ts * SR); n2 = int(e8 * SR)
+            if i2 >= N: break
+            xb = saw(mid(root - 12), n2, 7) + 0.6 * np.sin(2 * np.pi * mid(root - 24) * np.arange(n2) / SR)
+            eb = np.minimum(1, np.arange(n2) / SR / 0.025) * np.exp(-np.arange(n2) / SR / 0.16)
+            j2 = min(N, i2 + n2); BASS[i2:j2] += (xb * eb)[:j2 - i2] * (1.0 if k % 2 == 0 else 0.75)
+        # Arp: 16tel, hell, gezupft
+        ch = chords[root]; pat = [ch[0] + 12, ch[1] + 12, ch[2] + 12, ch[1] + 24, ch[2] + 12, ch[0] + 24, ch[1] + 12, ch[2] + 12]
+        for k in range(16):
+            ts = t0 + k * beat / 4; i3 = int(ts * SR); n3 = int(0.25 * SR)
+            if i3 >= N: break
+            m = pat[k % 8]; tt3 = np.arange(n3) / SR
+            xa = (np.sin(2 * np.pi * mid(m) * tt3) + 0.3 * np.sin(2 * np.pi * mid(m) * 3 * tt3)) * np.exp(-tt3 / 0.07)
+            j3 = min(N, i3 + n3); ARP[i3:j3] += xa[:j3 - i3] * (0.5 if k % 4 else 0.7)
+        # Drums: Sub-Kick auf jeder Zählzeit, Hi-Hat auf Offbeats
+        for k in range(4):
+            ts = t0 + k * beat; i4 = int(ts * SR); n4 = int(0.35 * SR)
+            if i4 >= N: break
+            tt4 = np.arange(n4) / SR; kk = np.sin(2 * np.pi * (45 + 90 * np.exp(-tt4 / 0.04)) * tt4) * np.exp(-tt4 / 0.18)
+            j4 = min(N, i4 + n4); DR[i4:j4] += kk[:j4 - i4] * 0.9
+            ih = int((ts + beat / 2) * SR); nh = int(0.05 * SR)
+            if ih < N: jh = min(N, ih + nh); DR[ih:jh] += (rng.standard_normal(nh) * np.exp(-np.arange(nh) / SR / 0.012))[:jh - ih] * 0.12
+    # Intensität über die Zeit: Start nur Pad+Bass, Arp ab ~3 s, Drums ab ~6 s
+    arp_g = np.clip((tt - 2.5) / 1.5, 0, 1); dr_g = np.clip((tt - 5.5) / 1.0, 0, 1)
+    if e1 is not None: dr_g = np.where(tt >= e1, np.clip((tt - e1) / 0.3, 0, 1) * 1.15, dr_g)
+    M = BASS * 0.55 + PAD * 0.32 + ARP * 0.16 * arp_g + DR * 0.55 * dr_g
+    # Riser vor dem Drop
+    g = np.ones(N); DRN = np.zeros(N)
     for a, b in drops:
-        g = np.where((tt >= a) & (tt < b), 0, g)
-        g = np.where(tt >= b, np.minimum(g, np.clip((tt - b) / 1.0, 0, 1) + (tt >= b + 1.0)), g)
-    sw = 1 + 0.5 * np.clip((tt - swell_at) / 3, 0, 1)
-    fade_in = np.clip(tt / 1.0, 0, 1); fade_out = np.clip((END - tt) / 1.2, 0, 1)
-    return (M + P) * g * sw * fade_in * fade_out
+        n = int(1.2 * SR); i = int((a - 1.2) * SR)
+        if i > 0:
+            ttr = np.arange(n) / SR; fr = 200 + 2500 * (ttr / 1.2) ** 2
+            r = (rng.standard_normal(n) * 0.25 + np.sin(2 * np.pi * np.cumsum(fr) / SR) * 0.15) * (ttr / 1.2) ** 2
+            M[i:i + n] += r[:max(0, min(n, N - i))]
+        # Drop: nur tiefer Drone während der Pause
+        g = np.where((tt >= a) & (tt < b), 0.0, g)
+        g = np.where(tt >= b, np.minimum(g, np.clip((tt - b) / 0.4, 0, 1) + (tt >= b + 0.4)), g)
+        n = int((b - a + 0.5) * SR); i = int(a * SR); ttd = np.arange(n) / SR
+        dr = (np.sin(2 * np.pi * mid(26) * ttd) + 0.5 * np.sin(2 * np.pi * mid(38) * 1.002 * ttd)) * np.exp(-ttd / 2.5) * 0.5
+        hit = np.sin(2 * np.pi * (40 + 60 * np.exp(-ttd / 0.05)) * ttd) * np.exp(-ttd / 0.5) * 1.2
+        j = min(N, i + n); DRN[i:j] += (dr + hit)[:j - i] * 0.9
+    sw = 1 + 0.45 * np.clip((tt - swell_at) / 2.5, 0, 1)
+    fade_in = np.clip(tt / 0.6, 0, 1); fade_out = np.clip((END - tt) / 1.4, 0, 1)
+    return (M * g * sw + DRN) * fade_in * fade_out
 
 sfx = []  # (sound, t, gain, pan)
 if name == 'floh':
@@ -105,8 +148,8 @@ else:
     sfx += ev.events(A, dict(boing=boing, klong=klong, whoosh=whoosh, pop=pop, thud=thud, tick=tick, scratch=scratch, note=note, mid=mid, rng=rng, SR=SR, env=env))
     drops = getattr(ev, 'DROPS', lambda A: drops)(A)
 
-mus = music(drops, swell)
-vol_m = 0.55 if not VOICE else 0.075
+mus = music(drops, swell, A.get('e1'))
+vol_m = 0.55 if not VOICE else 0.085
 L += mus * vol_m; R += mus * vol_m
 for x, t0, g, pan in sfx: add(x, t0, g * (0.4 if VOICE else 1.0), pan)
 if VOICE:

@@ -232,6 +232,23 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
   Untertitel bei y=1600 (über Tisch/Boden), Menschen-Szenen per Kamera-cy +150 nach oben. Wortgruppen max. ~19 Zeichen.
   Schilder relativ zu bewegter Kamera driften aus dem Bild → links von der Figur platzieren. ElevenLabs-Status liefert hier
   KEINE Wort-Zeitstempel (nur duration).
+- **⭐ 07.12. v2 in 3D (Nutzer-Feedback zu v1: „fast perfekt“, ABER Stimme besser/schneller, traurige Klaviermusik passt
+  nicht, 2D-Pastell-Design gefällt nicht → gewählt: 3D-Comic wie POV-Videos, Musik spannend/mysteriös, Stimme direkt wählen):**
+  - Stimme jetzt **Jones – Social Media Narrator `ZS4LV6KFpS6qQd2D5m9U`** (eleven_v4, Prefix `[intense, captivating storyteller]`,
+    nur 1 `[pause]` vor „Dummer X“) → ~58–61 s statt 70–72 s, kein atempo nötig. Markus-Versionen in `parabel/vo/markus/`.
+  - **3D-Engine im Browser:** `parabel/engine3d/` – `lib3d.js` (three.js, MeshToon 2-Ton + OutlineEffect = Clean-Cel wie
+    Papagei-POV; Figuren `makePerson` (gesichtslos, `pose()`/`walkPose()`), `makeFlea`, `makeElephant({baby})`, `makeChick`,
+    `makeGoose`; `set()/show()` = Drehorte, `light()`, `camLerp()`, `proj()` Welt→Bild für 2D-Labels, `draw3D({gray,sepia})`
+    zeichnet WebGL in den 2D-Canvas → core.js-Untertitel/HUD/CTA laufen unverändert darüber). Szenen `engine3d/<video>.js`.
+    Rendern: `node engine3d/render.js <video> <out> 30 --part k/3` (3 Prozesse parallel, ~0,45 s/Bild → ~10 min/Video),
+    Swiftshader-Flags sind im Script. `node_modules` (three@0.170) per `npm i` in `parabel/`, ist gitignored.
+  - Musik neu in `audio.py`: D-Moll Dm-Bb-Gm-A, 100 bpm, pulsierender Saw-Bass (Achtel), Pad, 16tel-Arp ab 3 s,
+    Sub-Kick+HiHat ab 6 s, Riser vor „denkst du?“, dort Drop auf Drone+Hit, ab Beispiel 1 volle Drums. Musik 0.085.
+  - Ergebnis: `parabel/videos/lektion0X_<tier>_3d.mp4`.
+  - Lektionen 3D: Glas transparent nur FrontSide + opacity ≤0.08 (sonst milchig); Hochformat → Kamera weit weg (Breite nur
+    ~56 % der Höhe!), Pflock+Bein brauchen ~6–7 Einheiten Abstand; Augen müssen AUF der Kopfkugel sitzen (Richtungsvektor ×
+    Radius), sonst unsichtbar; POV-Kamera: Figur ausblenden; Weißblitz nach Schnitt sieht im Standbild wie Nebel aus.
+  - Anker-Falle Elefant: „mit genau so einem Seil“ → `at('Mit',1)` traf falsches Wort → jetzt `at('zwölf')`/`at('sechzehn')`.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
