@@ -320,7 +320,7 @@ function SCN(T) {
   }
   // ===== D–F: Bushaltestelle, Kater, Cap
   if (T < t.und) {
-    streetWalkers(T + 6); PEOPLE.forEach(p => umbrellaOn(p)); if (T >= t.heute) PEOPLE.forEach(p => { p.root.visible = false; p.u.visible = false; });
+    streetWalkers(T + 6); PEOPLE.forEach(p => umbrellaOn(p)); PEOPLE.forEach(p => { if (T >= t.heute || (p.root.position.x > 9.5 && p.root.position.x < 15 && p.root.position.z > -3.2)) { p.root.visible = false; p.u.visible = false; } });
     KICK.root.position.set(11.7, 0, -3.65); KICK.root.rotation.y = 0;
     const capK = seg(T, t.meine, t.gegeben + 0.2);
     const reach = T >= t.meine - 0.3 && T < t.gegeben + 0.5;
@@ -416,6 +416,7 @@ function SCN(T) {
       let x = -17 + Math.sin(T * 0.6 * run + ph) * 5 + (bp[0] + 17) * 0.35, z = -1.5 + Math.cos(T * 0.5 * run + ph * 1.3) * 3.2 + (bp[2] + 1.5) * 0.3;
       if (i === 0) { x = bp[0] - 0.6; z = bp[2] + 0.5; }
       p.root.position.set(x, 0, z); p.root.lookAt(bp[0], 0, bp[2]);
+      if (i > 0 && T >= t.mit && p.root.position.z > -0.6) { p.root.visible = false; return; }
       if (i === 0 && T >= t.mit) { p.root.position.set(-15.5, 0, 0.6); p.root.rotation.set(0, 0, 0); p.pose({ armL: [2.7, 0.5], armR: [2.7, 0.5], y: Math.abs(Math.sin(T * 5)) * 0.15 }); p.face('joy'); return; }
       p.pose(walk(T * 1.8 * run + ph, 0.8)); p.face(i % 4 === 2 ? 'happy' : 'joy');
     });
