@@ -11,3 +11,7 @@ Welches Seil hält dich noch fest? 👇 Ein 5-Tonnen-Elefant könnte jeden Pfloc
 ## Lektion 03 – Die Prägung (Küken)
 Wem läufst du hinterher, nur weil er zuerst da war? 👇 Ein Gänseküken hielt einen Forscher für seine Mutter – und lief ihm sogar dann noch hinterher, als eine echte Gans kam.
 #psychologie #beziehung #kindheit #selbstliebe #fürdich
+
+## Lektion 04 – Der Kokon (Schmetterling)
+Welcher Kampf macht dich gerade stärker? 👇 Ein Junge wollte einem Schmetterling helfen und schnitt seinen Kokon auf – doch genau der Kampf hätte ihm die Flügel gegeben.
+#psychologie #lebensweisheit #mindset #stärke #fürdich

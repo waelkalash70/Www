@@ -249,6 +249,13 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     ~56 % der Höhe!), Pflock+Bein brauchen ~6–7 Einheiten Abstand; Augen müssen AUF der Kopfkugel sitzen (Richtungsvektor ×
     Radius), sonst unsichtbar; POV-Kamera: Figur ausblenden; Weißblitz nach Schnitt sieht im Standbild wie Nebel aus.
   - TikTok-Beschreibungen (CTA-Frage + 1-Satz-Story + 5 #, immer #fürdich als letzter): `parabel/beschreibungen.md`.
+  - **08.12. Lektion 04 „Der Kokon“ (Schmetterling, Nutzer: „genau so, aber etwas Interessantes“):** neue Botschaft
+    „Ohne Kampf keine Flügel“ (Junge schneidet Kokon auf → Flügel wachsen nie). Skript `skripte/schmetterling.txt`, Jones,
+    54 s, ~1011 Credits (danach ~2170 übrig). Szene `engine3d/schmetterling.js` (Schmetterling = ExtrudeGeometry-Flügel,
+    Kokon aus 2 Halbkugeln), SFX `tools/sfx_schmetterling.py`. Ideen-Reserve für 05+: Hecht hinter Glasscheibe (verhungert
+    neben Futter), Bambus (5 Jahre Wurzeln), Krabbe/Hummer schon vergeben, Adler-Mythos meiden (falsch).
+  - Neue Session: http.server 8124 in `parabel/` neu starten, sonst ERR_CONNECTION_REFUSED. Warte-Schleife: Bildzahl =
+    ceil(Ende×30)+1 (anchors.json) – sonst wartet sie ewig.
   - Anker-Falle Elefant: „mit genau so einem Seil“ → `at('Mit',1)` traf falsches Wort → jetzt `at('zwölf')`/`at('sechzehn')`.
 
 ## Stimmen / ElevenLabs
