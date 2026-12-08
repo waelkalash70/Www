@@ -64,8 +64,25 @@ while t0 < END - 1.0:
         if hope and beat % 4 == 2: m(piano(mid(c[0] + 12), 2.0, 0.4), t0)
     t0 += B; beat += 1
 music *= np.clip(tt_ / 1.0, 0, 1)
-# Musik am Vote wieder leise rein (Spannungston)
 L += music * 0.55; R += np.roll(music, 220) * 0.55
+
+
+# ---------- „In this town“-Elemente (aus Referenz-Spektrum: Sub-Boom + stehende Glockentöne + Stille-Pausen) ----------
+def subdrop(dur=2.2):
+    k = int(dur * SR); t = np.arange(k) / SR
+    return np.sin(2 * np.pi * (28 + 55 * np.exp(-t / 0.35)) * t) * np.minimum(1, t / 0.01) * np.exp(-t / 0.9) * 1.1
+def bells(notes=(1046.5, 1568.0, 2093.0), gap=0.18, dur=1.6):
+    k = int((dur + gap * len(notes)) * SR); o = np.zeros(k)
+    for j, f in enumerate(notes):
+        s = int(j * gap * SR); kk = k - s; t = np.arange(kk) / SR
+        o[s:] += (np.sin(2 * np.pi * f * t) + 0.25 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / 0.2)) * np.minimum(1, t / 0.003) * np.exp(-t / 0.9) * 0.16
+    return o
+def riser(dur=1.5):
+    k = int(dur * SR); t = np.arange(k) / SR
+    return lpf(rng.standard_normal(k), 2500) * (t / dur) ** 2.5 * 0.8
+def duck(t0, t1, depth=0.08):   # Stille-Pause: alles außer Effekten kurz weg
+    g = np.ones(N); a, b = int(t0 * SR), int(t1 * SR); g[a:b] = depth
+    fadein = int(0.08 * SR); g[b:b + fadein] = np.linspace(depth, 1, len(g[b:b + fadein])); return g
 
 # ---------- Effekte ----------
 def boom():
@@ -99,7 +116,13 @@ def ding():
 def whoosh(dur=0.6):
     k = int(dur * SR); t = np.arange(k) / SR; return lpf(rng.standard_normal(k), 1200) * np.sin(np.pi * t / dur) ** 2 * 1.2
 
-add(boom(), 0.25, 0.7)                                   # Einstieg
+for a_, b_ in [(A['regel2'] - 0.45, A['regel2']), (A['bus2'] - 0.4, A['bus2']), (A['diesmal'] - 0.5, A['diesmal']), (A['geraeusch'] - 0.5, A['geraeusch'] - 0.1)]:
+    g_ = duck(a_, b_); L *= g_; R *= g_
+add(subdrop(), 0.3, 0.9); add(bells(), 0.35, 1.0)                     # Einstieg „In dieser Stadt …“
+add(riser(1.0), A['regel2'] - 1.0, 0.6); add(subdrop(), A['regel2'], 1.0); add(bells((880.0, 1318.5, 1760.0)), A['regel2'] + 0.05, 1.0)
+add(subdrop(), A['bus2'], 0.9); add(bells((830.6, 1244.5, 1661.2), 0.22), A['bus2'] + 0.05, 0.9)
+add(riser(1.4), A['diesmal'] - 1.4, 0.7); add(subdrop(), A['die'], 1.0); add(bells((1046.5, 1318.5, 1568.0, 2093.0), 0.12, 2.0), A['die'] + 0.05, 1.1)
+add(riser(1.2), A['geraeusch'] - 1.3, 0.6); add(subdrop(2.8), A['vote'] - 0.3, 1.0)
 add(whoosh(0.5), A['regel2'] - 0.35, 0.6)
 add(boom(), A['regel2'] + 0.05, 0.45)                    # „Regel Nummer eins“
 add(steps(3.0, 2.4, 0.2), A['alle'], 1.0, 0.3)
