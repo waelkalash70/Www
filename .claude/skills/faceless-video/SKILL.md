@@ -12,7 +12,8 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 ## Projekt-Stand (immer zuerst lesen)
 
 - **Nutzer:** spricht Deutsch, macht Faceless-Videos, will Inspiration von Filmen/Serien „plus eigene Magie" (nie 1:1-Kopien).
-- **Format 1b – „In dieser Stadt“ (deutsch, Regen, KICKZ)** – siehe eigener Abschnitt unten (08.12.).
+- **Format 1b – „In dieser Stadt“ (deutsch, Regen, KICKZ)** – siehe eigener Abschnitt unten (08.12.). → Nutzer: „zu lahm“.
+- **Format 1c – „In dieser Stadt: Haltestelle 7“ (realistischer Klotz-Look, 1:1 Referenz-Stil)** – Abschnitt unten (08.12.), ohne Stimme gerendert, wartet auf Feedback.
 - **Format 1 – „In this town"** (Roblox-artige Blockfiguren, Satz „In this town everyone … except me", Wort-für-Wort-Untertitel, Catchphrase).
   Eigene Figur **KICKZ** (grüner Hoodie, orange Cap, Fußball). Testvideo: `videos/kickz_in_this_town_01.mp4`, Skripte `tools/scene.py`, `tools/compose.py`. Nutzer: „war okay".
 - **Format 2 – POV-Storytime-Serie (aktueller Fokus)**: Comic-Look mit schwarzen Outlines, Ich-Perspektive, Cliffhanger, „Teil 1/2/3".
@@ -287,6 +288,15 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
 - Ton: `parabel/tools/audio_regenschirm.py <anchors.json> <out.wav> [--voice mp3]` (Regen, C-Dur-Trend-Beat, Musik-Pause bei Wind
   und vor dem Kick, Miau, Wusch, Schirm-Plopps, Platsch, Jubel). Danach `loudnorm=I=-14`.
 - Credits: nach dem Fehlversuch nur noch ~280 ElevenLabs-Credits (Reset laut Konto am ~01.01.). Stimme erst nach OK des Nutzers.
+
+## „In dieser Stadt: Haltestelle 7“ (08.12.) → `parabel/videos/in_dieser_stadt_haltestelle7_ohne_stimme.mp4`
+- **Feedback zum KICKZ-Regenvideo: „Zu lahm … baue den Stil 1:1 nach … ich will viral gehen“.** Toon-Look + 3–4 s lange Einstellungen + harmlose Story = langweilig.
+- **Was die Referenz (@dbyta1 „Yellow Umbrella“) viral macht:** realistisches, weiches, entsättigtes Grau-Blau-Licht; echte Texturen (Ziegel, nasser Asphalt, Pfützen, Laub); Klotzfiguren (Roblox-artig, abgerundete Boxen) mit flachen Gesichtern (Punktaugen mit Glanzpunkt, dünne Brauen); Regentropfen auf Kleidung; **Schnitt alle 1–2 s**, viele Großaufnahmen, tiefe Kamera, Push-ins; emotionale Story (Außenseiter, Regel der Stadt, Wendung, Cliffhanger).
+- **Story (eigene):** Regel Nr. 1: „Sprich nie mit dem Jungen an Haltestelle 7“ → Junge wartet im Regen auf Bus 7 (seit 3 Jahren eingestellt), Mama ist damit weggefahren → Mila setzt sich zu ihm mit rotem Schirm → nächster Tag: ganze Stadt wartet mit → Geräusch → Bus 7 kommt → Abstimmkarte „STEIGT SIE AUS? A JA / B NEIN – TEIL 2“.
+- **Technik:** `engine3d/haltestelle.js` eigenständig (NICHT lib3d.js, das baut einen Toon-Renderer): eigener WebGLRenderer mit ACESFilmic, PMREM-Himmelsverlauf als environment, PCFSoft-Schatten, Fog; Canvas-Texturen; `RoundedBoxGeometry`; Gesichter als Plane mit Canvas-Textur (`faceTex`: neutral/smile/sad/cry/happycry/worried/wide/angry/talk); `makeChar`, `makeUmbrella`, `holdUp(p,u,side)` (Gegenrotation zum Arm → Schirm bleibt senkrecht); Shotliste `SHOTS=[[zeit, fn]]` mit `shotAt`; Regen = InstancedMesh um die Kamera + Pfützenringe; 2D-Glow für Scheinwerfer; ctx.filter-Grading + Vignette.
+- **Fehler beim Bauen:** Kamera stand IN einem Haus (weißes Bild) → Kamera-Positionen gegen Set-Geometrie prüfen; Menge stand mit Rücken zur Kamera → Leute seitlich/hinter dem Wartehäuschen, Blick zur Bank; Leute nah an der Kamera ausblenden (`distanceTo < 2.6`); bei Dialog-Nahaufnahmen Schirm in die **äußere** Hand, sonst Stiel/Dach mitten im Gesicht; Gesichtshöhe sitzend ≈ y 1.72 (darauf zielen).
+- **Ton:** `tools/audio_haltestelle.py` (Regen, Klavier Am–F–C–G 72 bpm, Pad, Boom-Hits auf „Regel“/„Bus 7“, Herzschlag vor dem Reveal, Stille → Busmotor + Bremszischen → Ding zur Abstimmung). Timing noch Fake (`tools/fake_timing2.py`) bis die Stimme da ist.
+- Rendern: ~1600 Frames in 3 Teilen dauert deutlich länger als Toon (Schatten + viele Figuren) → früh starten, währenddessen Ton bauen.
 
 ## Stimmen / ElevenLabs
 - **FUNKTIONIERT: ElevenLabs-Connector (MCP)** – Nutzer hat ihn unter claude.ai/customize/connectors verbunden
