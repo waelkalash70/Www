@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const fs=require('fs');
  await p.goto('http://127.0.0.1:8124/engine3d/index.html?v='+v);
  await p.waitForFunction('window.ready===true',null,{timeout:180000});
  const end=await p.evaluate('t.end');fs.writeFileSync(out+'/anchors.json',JSON.stringify(await p.evaluate('t')));
- let list=stills||[...Array(Math.ceil(end*fps)).keys()].map(i=>i/fps);let idx=list.map((_,i)=>i);
+ const fi=process.argv.indexOf('--frames');let list=stills||[...Array(Math.ceil(end*fps)).keys()].map(i=>i/fps);let idx=list.map((_,i)=>i);if(fi>0){const [a,b]=process.argv[fi+1].split(',').map(Number);idx=idx.filter(i=>i>=a&&i<=b);}
  const ri=process.argv.indexOf('--part');if(ri>0&&!stills){const [k,n]=process.argv[ri+1].split('/').map(Number);const per=Math.ceil(list.length/n);idx=idx.slice(k*per,(k+1)*per);}
  const t0=Date.now();
  for(const k of idx){

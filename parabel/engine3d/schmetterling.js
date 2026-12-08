@@ -28,6 +28,7 @@ function makeButterfly(parent, o = {}) {
       const g = grp(W_, [0, 0, k ? -0.05 : 0.05]);
       const w = mesh(WGEO[k], M(edge), g, [0, 0, 0], [-Math.PI / 2, 0, 0], [s * 0.55, 0.55, 1]);
       const c = mesh(WIN[k], noLine(M(k ? shade3(col, 0.85) : col, { side: THREE.DoubleSide })), g, [0, 0.014, 0], [-Math.PI / 2, 0, 0], [s * 0.55, 0.55, 1], false);
+      mesh(WIN[k], noLine(M(k ? shade3(col, 0.85) : col, { side: THREE.DoubleSide })), g, [0, -0.002, 0], [-Math.PI / 2, 0, 0], [s * 0.55, 0.55, 1], false);
       for (const [x, y] of k ? [[0.45, -0.45], [0.3, -0.55]] : [[0.75, 0.3], [0.85, 0.15], [0.6, 0.38]]) mesh(SPH, noLine(flatM('#ffffff')), g, [s * x * 0.55, 0.016, -y * 0.55], [0, 0, 0], [0.018, 0.005, 0.018], false);
       g.rotation.y = s * (k ? -0.15 : 0.1);
     }
