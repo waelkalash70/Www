@@ -5,6 +5,8 @@ description: Produziert Faceless-Kurzvideos (TikTok/Reels/Shorts, 9:16) für die
 
 # Faceless-Video-Produktion
 
+> 📚 **Wissensdatenbank:** `video-wissen/README.md` – Schnellstart, Werkzeuge, Pipelines (three.js / Canvas / Remotion), Viral-Regeln, ElevenLabs, Ton, Checklisten, Umgebungsgrenzen, Recherche-Quellen. **Bei jeder Video-Aufgabe zuerst dort `01-schnellstart.md` lesen.** Remotion-Skills liegen unter `.claude/skills/remotion-*`.
+
 **Pflicht am Ende jeder Video-Aufgabe:** Abschnitt „Gelernte Lektionen" und „Projekt-Stand" in dieser Datei aktualisieren
 (neue Fehler + Lösung, neue Nutzer-Vorlieben, neue Zeiten), committen und pushen. Kurz, konkret, keine Duplikate.
 Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
@@ -36,6 +38,7 @@ Antworten an den Nutzer immer auf **Deutsch**, locker, klar.
     wurde geschickt; Nutzer erzeugt die MP3s `01.mp3`–`13.mp3` in **ElevenLabs** und lädt sie hoch.
     → Bilder an die Länge der Audios anpassen, dann rendern.
   - Danach wollte der Nutzer, dass ich die Audios **selbst** über die ElevenLabs-API mache (Option B).
+- **09.12.: Wissensdatenbank `video-wissen/` angelegt** (Web-Recherche Tools/Skills/MCPs, Remotion + offizielle Remotion-Skills installiert und getestet). Neue Erkenntnisse künftig dort in die passende Datei UND hier als Lektion.
 - **Nutzer-Wunsch:** „Nimm jedes Mal alles in deinen Kopf für die nächsten Gespräche" → nach JEDER Aufgabe/Entscheidung
   diesen Skill aktualisieren und pushen (Stand, Vorlieben, Fehler). Kein Wissen nur im Chat lassen.
 
