@@ -15,3 +15,7 @@ Wem läufst du hinterher, nur weil er zuerst da war? 👇 Ein Gänseküken hielt
 ## Lektion 04 – Der Kokon (Schmetterling)
 Welcher Kampf macht dich gerade stärker? 👇 Ein Junge wollte einem Schmetterling helfen und schnitt seinen Kokon auf – doch genau der Kampf hätte ihm die Flügel gegeben.
 #psychologie #lebensweisheit #mindset #stärke #fürdich
+
+## Lektion 05 – Die Glasscheibe (Hecht)
+Gegen welche Scheibe stößt du noch? 👇 Ein Hecht knallte tagelang gegen eine Glasscheibe – als sie weg war, verhungerte er lieber neben seinem Futter, statt es noch einmal zu versuchen.
+#psychologie #mindset #glaubenssätze #lebensweisheit #fürdich

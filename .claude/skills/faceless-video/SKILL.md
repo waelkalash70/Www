@@ -394,6 +394,23 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
 14. Ideen für noch schneller (noch nicht umgesetzt): mehrere Cloud-Sessions parallel rendern lassen
     (je Set eine Session, Ergebnis als Teil-MP4 pushen); ruhige Shots als Standbild + 2D-Kamerafahrt im compose.
 
+## Higgsfield-Variante (Lektion 05 Hecht, `parabel/videos/lektion05_hecht_hf.mp4`)
+- Nutzer will **so wenig Higgsfield-Credits wie möglich**. Stand Dez 2026: Plan basic, 80 Credits.
+- Günstigster Weg (Gesamt ~6 Credits): **14 Stills mit `z_image`** (9:16, 0,15 Cr/Bild, 1152×2048, Comic-Look
+  passt mit Prompt-Präfix „3D comic style, toon shading, bold black outlines, … dark teal …, no text“)
+  + **nur 2 Clips** `seedance_2_0_mini` 480p 4 s `generate_audio:false` mit `start_image` = Job-ID des Stills (2 Cr/Clip).
+  Teurer: nano_banana 1, gpt_image_2_6 low 0,75, grok lite 3 s 3, kling turbo 4,5.
+- **Max 4 gleichzeitige Jobs** – Batches in 4er-Gruppen schicken (abgelehnte Items kosten nichts).
+- Ergebnis-CDN `d8j0ntlcm91z4.cloudfront.net` ist jetzt in der Umgebung „www-tiktok“ freigeschaltet.
+- Zusammenbau ohne three.js: `engine3d/hecht.js` (läuft in engine3d/index.html + render.js) – `pic()/kb()` Ken-Burns
+  auf Stills, `clip()` spielt vorab extrahierte Clip-Frames (`hf/hecht/c10x/%04d.jpg`, 30 fps, lanczos+unsharp,
+  `clips.json` = Frameanzahl, `sp` = Tempo). Captions/HUD/CTA aus core.js wie gehabt. SFX `tools/sfx_hecht.py`
+  (glasshit, bubbles, slide). Musik braucht Anker `e1` (sonst keine vollen Drums) → `t.e1` setzen.
+- Anker-Falle: `at()` ignoriert Groß/Klein → „die/ein/eine/nicht/gegen“ kommen früher klein vor; Vorkommen zählen!
+- Tags (Text-Banner) nicht auf Köpfe legen: bei Personenbildern unten (y≈1360) statt oben.
+- Render: 1645 Frames in 3 Parts ~4 min (viel schneller als 3D).
+- Ideen-Reserve 06+: Bambus (5 Jahre nichts, dann 30 m in 6 Wochen), Frosch im langsam heißen Wasser (als Parabel kennzeichnen).
+
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
 - 15 s Comic-POV mit Hull-Outlines: ~60 min. → 40–45 s ≈ 3 h. Dem Nutzer vorher sagen.
