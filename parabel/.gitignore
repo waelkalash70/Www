@@ -2,3 +2,4 @@ node_modules/
 frames*/
 hf/*/*.png
 hf/*/c1*/
+__pycache__/
