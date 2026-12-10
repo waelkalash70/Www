@@ -15,6 +15,7 @@ ohne neu zu recherchieren. Stand: 09.12.2026. Sprache des Nutzers: **Deutsch**, 
 | [07-checklisten.md](07-checklisten.md) | QA vor dem Rendern / vor dem Senden | vor jedem Senden |
 | [08-umgebung-grenzen.md](08-umgebung-grenzen.md) | Cloud-Umgebung: gesperrte Hosts, Blockaden, Render-Zeiten | wenn etwas klemmt |
 | [09-recherche-quellen.md](09-recherche-quellen.md) | Web-Recherche 09.12.: Tools, Skills, MCPs, Bewertung + Quellen | bei Tool-Fragen |
+| [10-trends-aktuell.md](10-trends-aktuell.md) | Trend-Radar mit Datum (was gerade viral geht) | **vor jeder Themenwahl** |
 | [vorlagen/](vorlagen/) | Skript-, Shotlisten- und Feedback-Vorlagen | beim Planen |
 | [remotion-starter/](remotion-starter/) | Getestetes Remotion-Projekt (Wort-Untertitel aus ElevenLabs-JSON) | Pipeline C |
 
