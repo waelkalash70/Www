@@ -8,7 +8,7 @@ const {chromium}=require('playwright');const fs=require('fs');
  p.on('console',m=>{if(m.type()==='error')console.log('ERR',m.text())});p.on('pageerror',e=>console.log('PAGEERR',e.message));
  const path=require('path');const ROOT=path.resolve(__dirname,'..');const MIME={'.js':'text/javascript','.html':'text/html','.json':'application/json','.woff2':'font/woff2','.css':'text/css'};
  await p.route('http://local.parabel/**',r=>{const u=new URL(r.request().url());const f=path.join(ROOT,decodeURIComponent(u.pathname));if(!f.startsWith(ROOT)||!fs.existsSync(f))return r.fulfill({status:404,body:''});r.fulfill({status:200,contentType:MIME[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)});});
- await p.goto('http://local.parabel/engine3d/index.html?v='+v);
+ await p.goto('http://local.parabel/engine3d/index.html?v='+v+(process.argv.includes('--clean')?'&clean=1':''));
  await p.waitForFunction('window.ready===true',null,{timeout:180000});
  const end=await p.evaluate('t.end');fs.writeFileSync(out+'/anchors.json',JSON.stringify(await p.evaluate('t')));
  const fi=process.argv.indexOf('--frames');let list=stills||[...Array(Math.ceil(end*fps)).keys()].map(i=>i/fps);let idx=list.map((_,i)=>i);if(fi>0){const [a,b]=process.argv[fi+1].split(',').map(Number);idx=idx.filter(i=>i>=a&&i<=b);}

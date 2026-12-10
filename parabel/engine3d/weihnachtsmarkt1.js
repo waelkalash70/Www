@@ -288,16 +288,17 @@ function draw(o = {}) {
 }
 function shotAt(T, list) { let k = 0; for (let i = 0; i < list.length; i++) if (T >= list[i][0]) k = i; const a = list[k][0], b = list[k + 1] ? list[k + 1][0] : t.end; return [list[k][1], (T - a) / Math.max(0.01, b - a)]; }
 // Bauchbinde (Reality-TV)
-function lowerThird(T, t0, name, sub, col) {
+const CLEAN = new URLSearchParams(location.search).has('clean'); // --clean: ohne Texte (Startbilder für KI-Video)
+function lowerThird(T, t0, name, sub, col) { if (CLEAN) return;
   const a = clamp((T - t0) / 0.25, 0, 1) * (1 - clamp((T - t0 - 2.2) / 0.3, 0, 1)); if (a <= 0) return;
   const x = lerp(-700, 70, ease(a));
   alpha(a, () => { RR(x, 1080, 640, 150, 26); ctx.fillStyle = 'rgba(16,12,22,0.85)'; ctx.fill(); RR(x, 1080, 22, 150, 11); ctx.fillStyle = col; ctx.fill();
     txt(name, x + 50, 1135, 72, '#fff', 'left', 0); txt(sub, x + 52, 1195, 40, col, 'left', 0, 600); });
 }
-function confTag(T) { RR(60, 150, 300, 84, 42); ctx.fillStyle = '#e0283c'; ctx.fill(); C(110, 192, 14); ctx.fillStyle = Math.sin(T * 6) > 0 ? '#fff' : '#ffb3b3'; ctx.fill(); txt('BEICHTE', 225, 194, 46, '#fff', 'center', 0); }
-function titleCard(T) { const a = clamp(T / 0.3, 0, 1) * (1 - clamp((T - 2.6) / 0.4, 0, 1)); if (a <= 0) return;
+function confTag(T) { if (CLEAN) return; RR(60, 150, 300, 84, 42); ctx.fillStyle = '#e0283c'; ctx.fill(); C(110, 192, 14); ctx.fillStyle = Math.sin(T * 6) > 0 ? '#fff' : '#ffb3b3'; ctx.fill(); txt('BEICHTE', 225, 194, 46, '#fff', 'center', 0); }
+function titleCard(T) { if (CLEAN) return; const a = clamp(T / 0.3, 0, 1) * (1 - clamp((T - 2.6) / 0.4, 0, 1)); if (a <= 0) return;
   alpha(a, () => { withT(W / 2, 250, 0, 1, 1, () => { RR(-430, -95, 860, 190, 40); ctx.fillStyle = 'rgba(160,16,36,0.92)'; ctx.fill(); txt('WEIHNACHTSMARKT', 0, -20, 74, '#fff', 'center', 0); txt('DRAMA · FOLGE 1', 0, 50, 46, '#ffd98a', 'center', 0, 600); }); }); }
-function voteCard(T, t0) {
+function voteCard(T, t0) { if (CLEAN) return;
   const a = clamp((T - t0) / 0.3, 0, 1); ctx.save(); ctx.fillStyle = `rgba(8,6,14,${0.74 * a})`; ctx.fillRect(0, 0, W, H); ctx.restore();
   const p = backOut((T - t0) / 0.35); if (p <= 0) return;
   withT(W / 2, 880, 0, p, p, () => {
@@ -395,6 +396,6 @@ window.renderAt = function (T) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
   const [fn, k] = shotAt(T, SHOTS); fn(T, clamp(k, 0, 1));
   if (T < 0.3) fadeBlack(1 - T / 0.3); fadeBlack(lin(T, t.end - 0.5, t.end - 0.05));
-  captions(T, 1500, HIDECAP);
+  if (!CLEAN) captions(T, 1500, HIDECAP);
 };
 await boot('../vo/weihnachtsmarkt1.json'); anchors(); build(); window.ready = true;

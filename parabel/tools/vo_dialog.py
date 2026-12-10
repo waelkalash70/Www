@@ -1,7 +1,7 @@
 # Baut aus mehreren ElevenLabs-Takes (eine Datei pro Sprecher) eine Dialog-Spur + Timing-JSON mit Sprecher (sp).
 # python3 tools/vo_dialog.py <ordner> <spec.txt> <out.wav> <out.json>
 #   Im Ordner je Take: <take>.mp3 + <take>.txt (Zeilen "wort start ende", Audio-Tags als "[tag] s e", "…" erlaubt)
-#   spec.txt: Zeilen "SPRECHER take erstesWort letztesWort" (Index der echten Wörter ab 0, ohne Tags/…), in Szenen-Reihenfolge
+#   spec.txt: optional Zeilen "PAUSE wort sek" (ersetzen die Standard-Tabelle), dann Zeilen "SPRECHER take erstesWort letztesWort" (Index der echten Wörter ab 0, ohne Tags/…), in Szenen-Reihenfolge
 # Pausen: GAP zwischen Zeilen (+ SPK_GAP bei Sprecherwechsel), PAUSE[wort] innerhalb/nach Zeilen.
 import sys, json, subprocess, wave, numpy as np
 d, spec, ow, oj = sys.argv[1:5]
@@ -16,11 +16,13 @@ def load(take):
     toks = [(l.split()[0], float(l.split()[1]), float(l.split()[2])) for l in open(f'{d}/{take}.txt', encoding='utf-8') if l.strip()]
     return a, toks
 
+SPEC = [l.split() for l in open(spec, encoding='utf-8') if l.strip() and not l.startswith('#')]
+if any(l[0] == 'PAUSE' for l in SPEC): PAUSE = {l[1]: float(l[2]) for l in SPEC if l[0] == 'PAUSE'}
 cache = {}
 out = [np.zeros(int(LEAD * SR))]; t = LEAD; words = []; prev_sp = None
-for line in open(spec, encoding='utf-8'):
-    if not line.strip() or line.startswith('#'): continue
-    sp, take, i0, i1 = line.split(); i0, i1 = int(i0), int(i1)
+for line in SPEC:
+    if line[0] == 'PAUSE': continue
+    sp, take, i0, i1 = line; i0, i1 = int(i0), int(i1)
     if take not in cache: cache[take] = load(take)
     a, toks = cache[take]
     real = [k for k, tk in enumerate(toks) if not tk[0].startswith('[') and tk[0] != '…']
