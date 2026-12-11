@@ -19,3 +19,7 @@ Welcher Kampf macht dich gerade stärker? 👇 Ein Junge wollte einem Schmetterl
 ## Lektion 05 – Die Glasscheibe (Hecht)
 Gegen welche Scheibe stößt du noch? 👇 Ein Hecht knallte tagelang gegen eine Glasscheibe – als sie weg war, verhungerte er lieber neben seinem Futter, statt es noch einmal zu versuchen.
 #psychologie #mindset #glaubenssätze #lebensweisheit #fürdich
+
+## Lektion 06 – Die Wurzeln (Bambus)
+Woran arbeitest du, ohne schon etwas zu sehen? 👇 Ein Bauer gießt fünf Jahre lang einen Bambussamen, ohne dass etwas wächst – dann schießt er in sechs Wochen fast dreißig Meter hoch.
+#motivation #mindset #geduld #persönlichkeitsentwicklung #fürdich

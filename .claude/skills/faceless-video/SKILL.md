@@ -409,7 +409,12 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
 - Anker-Falle: `at()` ignoriert Groß/Klein → „die/ein/eine/nicht/gegen“ kommen früher klein vor; Vorkommen zählen!
 - Tags (Text-Banner) nicht auf Köpfe legen: bei Personenbildern unten (y≈1360) statt oben.
 - Render: 1645 Frames in 3 Parts ~4 min (viel schneller als 3D).
-- Ideen-Reserve 06+: Bambus (5 Jahre nichts, dann 30 m in 6 Wochen), Frosch im langsam heißen Wasser (als Parabel kennzeichnen).
+- Lektion 06 Bambus (`videos/lektion06_bambus_hf.mp4`, 61 s) genauso: 15 Stills + 1 Neu-Generierung + 2 Clips = 6,4 Credits
+  (Stand danach 67,5). Szene `engine3d/bambus.js` (Kopf aus hecht.js übernommen), SFX `tools/sfx_bambus.py`.
+  Clip-Tipp: „Time-lapse … shoots up“ aus Spross-Still und „roots grow and spread“ aus Wurzel-Querschnitt klappen sehr gut.
+  Z Image malt bei „bare soil“ gern trotzdem Sprösslinge → „completely bare, no plants anywhere“ schreiben.
+- Ideen-Reserve 07+: Frosch im langsam heißen Wasser (als Parabel kennzeichnen), Krabben im Eimer (ziehen jede zurück, die rausklettert),
+  Adler mit Hühnern aufgewachsen (Parabel), Bienen/Teamwork.
 
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
