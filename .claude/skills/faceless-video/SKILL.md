@@ -413,8 +413,15 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
   (Stand danach 67,5). Szene `engine3d/bambus.js` (Kopf aus hecht.js übernommen), SFX `tools/sfx_bambus.py`.
   Clip-Tipp: „Time-lapse … shoots up“ aus Spross-Still und „roots grow and spread“ aus Wurzel-Querschnitt klappen sehr gut.
   Z Image malt bei „bare soil“ gern trotzdem Sprösslinge → „completely bare, no plants anywhere“ schreiben.
-- Ideen-Reserve 07+: Frosch im langsam heißen Wasser (als Parabel kennzeichnen), Krabben im Eimer (ziehen jede zurück, die rausklettert),
-  Adler mit Hühnern aufgewachsen (Parabel), Bienen/Teamwork.
+- Lektion 07 Adler unter Hühnern (`videos/lektion07_adler_hf.mp4`, 55 s): 16 Stills + 3 Neu-Generierungen + 2 Clips ≈ 6,9 Credits
+  (Stand danach 60,65). Szene `engine3d/adler.js`, SFX `tools/sfx_adler.py` (cluck, flap, cry, crack).
+  Fehlerquellen: Z Image lieferte 1× ein komplett **schwarzes Bild** (Helligkeit prüfen: `getextrema()`), und malt Sprechblasen
+  mit englischem Text („forget it“) → „no speech bubbles, no letters“. Bilder immer per Kontaktbogen prüfen.
+  **align.py verrutscht bei vielen kurzen Zitaten** („…“): Pausen mit silencedetect (-35 dB, 0,18 s) prüfen und die Wörter
+  zwischen zwei Pausen nach Zeichenlänge neu verteilen (Skript-Snippet im Verlauf von Lektion 07).
+  Nutzer mag kurze, einfache Antworten – nicht zu viele Infos auf einmal.
+- Ideen-Reserve 08+: Frosch im langsam heißen Wasser (als Parabel kennzeichnen), Krabben im Eimer (ziehen jede zurück, die rausklettert),
+  Bienen/Teamwork.
 
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
