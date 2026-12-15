@@ -420,8 +420,21 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
   **align.py verrutscht bei vielen kurzen Zitaten** („…“): Pausen mit silencedetect (-35 dB, 0,18 s) prüfen und die Wörter
   zwischen zwei Pausen nach Zeichenlänge neu verteilen (Skript-Snippet im Verlauf von Lektion 07).
   Nutzer mag kurze, einfache Antworten – nicht zu viele Infos auf einmal.
-- Ideen-Reserve 08+: Frosch im langsam heißen Wasser (als Parabel kennzeichnen), Krabben im Eimer (ziehen jede zurück, die rausklettert),
-  Bienen/Teamwork.
+- Ideen-Reserve: Frosch im langsam heißen Wasser (als Parabel kennzeichnen), Bienen/Teamwork. **Krabben im Eimer: vom Nutzer abgelehnt.**
+
+## Analytics-Befund (Hecht/Bambus/Adler) → neues Kurzformat
+- Alle 3 Tier-Lektionen: ~700 Aufrufe, 96–99 % „Für dich“, **die meisten springen bei 0:01 ab**, Ø Wiedergabe 11–20 s
+  bei 55–61 s Länge, nur ~2 % schauen ganz, 0 neue Follower → TikTok stoppt nach dem Test-Pool.
+- Ursachen: ruhiger Einstieg (Standbild + „LEKTION“-Banner), zu lang, Kommentarfrage zu spät. Zahlen im Hook (Bambus) liefen am besten.
+- Nutzer will **neue Ideen**, nicht dieselbe Idee neu schneiden. Ideen erst vorschlagen, dann bauen (sonst „Stop“).
+- Gewählte Richtung: **„Psychologie über dich“** (Effekte/Studien, die den Zuschauer direkt betreffen). Nutzer schickt evtl. Beispielkanäle zur Analyse.
+- **Kurzformat-Regeln:** 20–25 s; `hud = () => {}` im Szenenmodul (kein LEKTION-Banner); Riesentext + Bewegung ab Frame 0
+  (Hook-Clip, leichter Shake, Hook-SFX bei t=0); Zahlen groß (50 % rot → 25 % grün); CTA-Karte schon bei ~80 %;
+  **kein fadeBlack am Ende** → Video loopt. audio.py braucht Anker `dumm`/`denn` (Drop/Swell) bzw. `DROPS` + `e1`.
+- **Psycho 01 Spotlight-Effekt** (`videos/psycho01_spotlight_hf.mp4`, 23,2 s): 7 Z-Image-Stills + 1 Seedance-Mini-Clip
+  ≈ 8×0,15 + 2 ≈ **3,2 Credits**, Stimme ~217 EL-Credits. ElevenLabs liefert jetzt `words` mit Zeiten im Status →
+  `vo/<name>.json` direkt daraus bauen (Tags in [] rausfiltern), align.py nicht nötig. s06 (Bett nachts) kam schwarz →
+  „well lit, lamp glowing“ ergänzen. Ergebnis-Analytics abwarten und hier eintragen.
 
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.

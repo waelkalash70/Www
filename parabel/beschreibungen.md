@@ -27,3 +27,7 @@ Woran arbeitest du, ohne schon etwas zu sehen? 👇 Ein Bauer gießt fünf Jahre
 ## Lektion 07 – Der Adler (unter Hühnern)
 Wer hält dich gerade am Boden? 👇 Ein Adler wuchs unter Hühnern auf – und weil alle ihm sagten, er sei einer von ihnen, ist er nie geflogen.
 #mindset #selbstvertrauen #glaubenssätze #persönlichkeitsentwicklung #fürdich
+
+## Psycho 01 – Der Spotlight-Effekt
+Was traust du dich nicht, weil du denkst, alle schauen zu? 👇 Studenten sollten ein peinliches T-Shirt tragen – sie dachten, die Hälfte merkt es. In Wahrheit nur jeder Vierte.
+#psychologie #spotlighteffekt #selbstbewusstsein #mindset #fürdich
