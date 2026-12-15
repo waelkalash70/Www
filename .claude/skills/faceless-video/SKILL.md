@@ -435,6 +435,14 @@ Nutzer will, dass ich mit jedem Video schneller werde. Vor jedem Render diese Li
   ≈ 8×0,15 + 2 ≈ **3,2 Credits**, Stimme ~217 EL-Credits. ElevenLabs liefert jetzt `words` mit Zeiten im Status →
   `vo/<name>.json` direkt daraus bauen (Tags in [] rausfiltern), align.py nicht nötig. s06 (Bett nachts) kam schwarz →
   „well lit, lamp glowing“ ergänzen. Ergebnis-Analytics abwarten und hier eintragen.
+- **Nutzer fand den Comic-Stil zu bunt → will es schlichter. Gewählt: Strichzeichnung** (`engine3d/spotlight2.js`,
+  `hf/spotlight2/`, `videos/psycho01_spotlight_strich.mp4`). Prompt-Präfix für Z Image: „Minimalist black ink line drawing on a
+  pure white background, whiteboard doodle style, simple clean line figures, no shading, lots of white space, only black lines
+  plus one yellow accent color … No speech bubbles, no letters, no text.“ (leere Sprechblasen kommen trotzdem, stören nicht).
+  Szenen-Anpassung: keine Vignette, weiße statt schwarze Blitze, Texte schwarz ohne Kontur auf weißem Schild bzw. gelbem
+  Marker (`tag(…,'MARK')`), Zahlen rot/grün. Seedance-Clip aus Strichbild kommt grau → `brightness(1.28) contrast(1.08)`.
+  Gleiche Stimme wiederverwendet: `audio.py spotlight …` (audio.py lädt `vo/<name>.mp3` – falscher Name = stumm, ohne Fehler!).
+  Kosten Restyle: 7×0,15 + 2 ≈ 3 Credits, 0 EL-Credits. **Ab jetzt diesen Stil als Standard nehmen**, solange Nutzer nichts anderes sagt.
 
 ## Zeit-Richtwerte
 - 10 s Blockfiguren-Video (AgX, ohne Outlines): ~20 min Render.
